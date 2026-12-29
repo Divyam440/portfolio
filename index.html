@@ -456,6 +456,8 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow);
       transform-origin: bottom right; animation: pop .25s ease-out;
     }
+    .msg-sources { display: block; margin-top: .5rem; padding-top: .45rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .74rem; line-height: 1.45; }
+    .chat-note { padding: 0 .9rem .7rem; color: var(--muted); font-size: .7rem; text-align: center; }
     .chat[hidden] { display: none; }
     @keyframes pop { from { opacity: 0; transform: scale(.9) translateY(10px); } }
     .chat-head { display: flex; align-items: center; gap: .75rem; padding: .9rem 1rem; border-bottom: 1px solid var(--border); background: var(--card-2); }
@@ -1084,7 +1086,7 @@
   <div class="chat" id="chat" role="dialog" aria-label="Chat with DJ.bot" hidden>
     <div class="chat-head">
       <div class="bot-avatar" aria-hidden="true">DJ</div>
-      <div><strong>DJ.bot</strong><small>Scripted assistant · answers from my resume</small></div>
+      <div><strong>DJ.bot</strong><small>AI assistant · answers from my data</small></div>
       <button class="icon-btn" id="chat-close" type="button" aria-label="Close chat">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
@@ -1096,6 +1098,7 @@
       <input id="chat-input" type="text" placeholder="Ask about skills, projects…" autocomplete="off" maxlength="200" />
       <button class="btn btn-primary btn-sm" type="submit" aria-label="Send">↑</button>
     </form>
+    <p class="chat-note">AI can make mistakes. Please don't share personal information.</p>
   </div>
 
   <!-- ===================== COMMAND PALETTE ===================== -->
@@ -1533,77 +1536,69 @@
     });
 
     /* =====================================================================
-       14. DJ.bot — scripted chatbot (keyword matching, no API needed)
-           EDIT: add or change answers in KB below.
+       14. DJ.bot: sends questions to /api/chat (hybrid search + LLM, see rag/)
        ===================================================================== */
-    const KB = [
-      { keys: ["hi", "hello", "hey", "namaste", "yo"],
-        a: "Hey! 👋 I'm DJ.bot. Ask me about Divyam's <b>skills</b>, <b>experience</b>, <b>projects</b>, <b>education</b>, or how to get in <b>touch</b>." },
-      { keys: ["skill", "stack", "tech", "language", "tools", "know", "python", "react", "node"],
-        a: "Core stack: <b>Python, Generative AI, LLMs, FastAPI</b>.<br>AI: LLM integration, AI agents, prompt engineering, NLP, computer vision, image &amp; report analysis.<br>Also: SQL, JavaScript, React, Next.js, Node.js, REST APIs.<br>Ships with <b>Docker on Ubuntu</b>. <a href='#skills'>See all skills ↓</a>" },
-      { keys: ["experience", "work", "job", "teamarcs", "company", "current", "role", "career"],
-        a: "Divyam is an <b>Associate AI Software Developer at TeamArcs Technology</b> (Oct 2025 – Present): built a GenAI dynamic survey engine and a computer-vision dietary-assessment agent, both running in production on Docker + Ubuntu with SQL Server. <a href='#experience'>Details ↓</a>" },
-      { keys: ["project", "built", "portfolio", "survey", "diet", "fitness", "presentation", "pptx", "deck"],
-        a: "Three highlights:<br>• <b>Document-to-Presentation Generator</b> (AI agents → PPTX)<br>• <b>Dynamic AI Survey Engine</b> (LLM-driven branching)<br>• <b>AI Dietary &amp; Fitness Agent</b> (vision + GenAI)<br><a href='#projects'>View projects ↓</a>" },
-      { keys: ["rag", "llm", "genai", "generative", "ai", "prompt", "nlp", "vision"],
-        a: "AI is the main focus: LLM integration with constrained, reliable outputs, AI agents with fact checks in code, and computer vision combined with GenAI for personalized recommendations." },
-      { keys: ["education", "degree", "bca", "college", "study", "cgpa", "school"],
-        a: "<b>BCA</b>, Bharati Vidyapeeth Institute (2022–2025), CGPA <b>8.15</b>. Plus full-stack training at Ducat and Electronic Arts' software engineering job simulation. <a href='#education'>More ↓</a>" },
-      { keys: ["contact", "email", "hire", "reach", "linkedin", "connect", "available", "opportunit"],
-        a: `Divyam is open to opportunities! Email <a href="mailto:${EMAIL}">${EMAIL}</a> or connect on <a href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>.` },
-      { keys: ["resume", "cv"],
-        a: "You can grab the resume from the <b>Download Resume</b> button in the top bar." },
-      { keys: ["github", "code", "repo", "source", "private"],
-        a: `The featured projects were built for a company, so their code is private. Each one has a <b>case study</b> you can open instead. <a href="#projects">View projects ↓</a><br>Divyam's profile is on <a href="${GITHUB}" target="_blank" rel="noopener">GitHub</a>.` },
-      { keys: ["language", "hindi", "english", "gujarati", "speak"],
-        a: "Speaks Hindi (native), Gujarati (native), and English (fluent)." },
-      { keys: ["secret", "easter", "shortcut", "command"],
-        a: "Press <b>Ctrl/⌘ K</b> for the command menu. There's also a secret code… ↑↑↓↓←→←→BA 👀" },
-      { keys: ["thank", "thanks", "cool", "nice", "great"],
-        a: "Happy to help! 🙌 Anything else?" }
-    ];
-    const FALLBACK = "I'm a simple scripted bot, so I didn't catch that 😅. Try asking about <b>skills</b>, <b>projects</b>, <b>experience</b>, <b>education</b> or <b>contact</b>.";
-    const SUGGESTIONS = ["What's your stack?", "Show projects", "Work experience", "Education", "How do I contact you?"];
+    const GREETING = "Hey! 👋 I'm DJ.bot. Ask me about Divyam's skills, experience, projects, education, or how to get in touch.";
+    const CHAT_ERROR = `I can't answer right now. Please try again in a minute, or email ${EMAIL}.`;
+    const SUGGESTIONS = ["What AI skills does Divyam have?", "What are Divyam's main projects?", "What is Divyam's current job?", "What is Divyam's education?", "How can I contact Divyam?"];
 
     const chat = $("#chat"), fab = $("#chat-fab"), log = $("#chat-log"), chatInput = $("#chat-input");
     let greeted = false;
 
-    function answer(q) {
-      const text = q.toLowerCase();
-      let best = null, bestScore = 0;
-      // match keywords at the start of a word ("skill" → "skills"), and short ones (≤3 letters, e.g. "hi", "ai", "cv")
-      // only as whole words, so "yo" doesn't match "your" and "ai" doesn't match "detail"
-      const hit = k => new RegExp(`\\b${k}${k.length <= 3 ? "\\b" : ""}`).test(text);
-      for (const item of KB) {
-        const score = item.keys.reduce((s, k) => s + (hit(k) ? 1 : 0), 0);
-        if (score > bestScore) { bestScore = score; best = item; }
-      }
-      return best ? best.a : FALLBACK;
-    }
-    function addMsg(content, who) {
+    let waiting = false;
+
+    function addMsg(text, who, sources = []) {
       const div = document.createElement("div");
       div.className = "msg " + who;
-      if (who === "user") div.textContent = content;   // user text is never treated as HTML
-      else div.innerHTML = content;                     // bot answers are trusted static strings
+      div.textContent = text;   // always plain text, never HTML
+      if (sources.length) {
+        const note = document.createElement("small");
+        note.className = "msg-sources";
+        note.textContent = "Sources: " + sources.map(s => `${s.title} › ${s.section}`).join(" · ");
+        div.appendChild(note);
+      }
       log.appendChild(div);
       log.scrollTop = log.scrollHeight;
       return div;
     }
-    function botReply(html) {
-      const typing = addMsg('<span class="typing-dots" aria-label="DJ.bot is typing"><i></i><i></i><i></i></span>', "bot");
-      setTimeout(() => { typing.remove(); addMsg(html, "bot"); }, reduceMotion ? 0 : 650);
+    function showTyping() {
+      const div = addMsg("", "bot");
+      const dots = document.createElement("span");
+      dots.className = "typing-dots";
+      dots.setAttribute("role", "img");
+      dots.setAttribute("aria-label", "DJ.bot is typing");
+      dots.append(...[1, 2, 3].map(() => document.createElement("i")));
+      div.appendChild(dots);
+      return div;
     }
-    function ask(q) {
-      if (!q.trim()) return;
+    async function ask(q) {
+      q = q.trim();
+      if (!q || waiting) return;
+      waiting = true;
       addMsg(q, "user");
-      botReply(answer(q));
+      const typing = showTyping();
+      let reply = { answer: CHAT_ERROR, sources: [] };
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: q }),
+          signal: AbortSignal.timeout(35000)
+        });
+        const data = await res.json();
+        if (res.ok) reply = data;
+        else if (data.error) reply.answer = data.error;
+      } catch { /* offline, timed out or not JSON: keep the friendly message */ }
+      typing.remove();
+      addMsg(reply.answer, "bot", reply.sources);
+      waiting = false;
     }
     function setChat(open) {
       chat.hidden = !open;
       fab.setAttribute("aria-expanded", String(open));
       document.body.classList.toggle("chat-open", open);
       if (open) {
-        if (!greeted) { greeted = true; botReply(KB[0].a); }
+        if (!greeted) { greeted = true; addMsg(GREETING, "bot"); }
         chatInput.focus();
       } else fab.focus();
     }
@@ -1615,8 +1610,7 @@
     });
     fab.addEventListener("click", () => setChat(chat.hidden));
     $("#chat-close").addEventListener("click", () => setChat(false));
-    $("#chat-form").addEventListener("submit", e => { e.preventDefault(); ask(chatInput.value); chatInput.value = ""; });
-    log.addEventListener("click", e => { if (e.target.matches("a[href^='#']") && innerWidth < 600) setChat(false); });
+    $("#chat-form").addEventListener("submit", e => { e.preventDefault(); if (waiting) return; ask(chatInput.value); chatInput.value = ""; });
 
     /* =====================================================================
        15. COMMAND PALETTE  (Ctrl/⌘ + K, or "/")
