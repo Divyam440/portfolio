@@ -849,7 +849,7 @@
                 <span class="t-date">Oct 2025 – Present</span>
               </div>
               <ul class="bullets">
-                <li>Engineered a Generative AI-powered dynamic survey engine in Python using LLM-driven logic to adapt follow-up questions in real time, increasing form relevance and completion rates versus static surveys.</li>
+                <li>Engineered a Generative AI-powered dynamic survey engine in Python using LLM-driven logic to adapt follow-up questions in real time.</li>
                 <li>Developed and deployed an AI-driven dietary-assessment agent that analyzes user photos and health reports using computer vision and generative AI to give personalized, data-backed recommendations.</li>
                 <li>Architected backend relational data storage in SQL Server for user profiles, survey responses, and AI-generated outputs across two production applications.</li>
                 <li>Containerized both applications with Docker and deployed them on Ubuntu Linux servers for consistent dev, staging, and production environments.</li>
@@ -916,7 +916,7 @@
             <ul class="bullets">
               <li>Writes follow-up questions in real time from the respondent's answers, using GPT models.</li>
               <li>Three modes: prepared questions only, AI follow-ups, or a hybrid of both. Answers are checked for abusive and off-topic content before they shape the next question.</li>
-              <li>Improved completion and relevance compared to static, linear surveys.</li>
+              <li>Falls back to a ready-made question if the model fails, so the survey can continue.</li>
             </ul>
             <div class="chips"><span class="chip">Python</span><span class="chip">LLM Integration</span><span class="chip">Prompt Engineering</span></div>
             <div class="project-links">
@@ -1742,7 +1742,7 @@
           "Answers are checked for abusive, off-topic and too-short content, and a ready-made question is used if the model fails.",
           "Stored survey responses in SQL Server and shipped the app to production with Docker on Ubuntu."
         ],
-        outcome: "Higher form relevance and completion rates compared with static, linear surveys.",
+        outcome: "Surveys that can follow up on what each respondent says, with a prepared-questions mode for when everyone must be asked the same thing.",
         stack: ["Python", "FastAPI", "OpenAI API", "Prompt Engineering", "SQL Server", "Celery", "Redis", "Docker"]
       },
       diet: {
