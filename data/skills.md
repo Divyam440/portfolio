@@ -7,7 +7,7 @@ Divyam programs in Python, SQL, JavaScript and PHP. Python is their main languag
 Divyam's AI skills are GenAI application development, LLM integration, AI agents, prompt engineering, computer vision, NLP fundamentals, dynamic form and agent design, and image and report analysis.
 
 ## Back-end skills
-Divyam builds back ends with Python, FastAPI and Node.js, and designs and integrates REST APIs. The AI Document-to-Presentation Generator and the AI Dietary & Fitness Assessment Agent both have FastAPI back ends.
+Divyam builds back ends with Python, FastAPI and Node.js, and designs and integrates REST APIs. All three main projects have FastAPI back ends.
 
 ## Databases
 Divyam works with SQL Server and MySQL, and designs relational databases. All three of their main projects store their data in SQL Server.

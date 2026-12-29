@@ -16,12 +16,12 @@ The page is plain **HTML, CSS and vanilla JavaScript**, with no frameworks and n
 
 ## How DJ.bot works
 
-1. **Data.** `data/*.md` holds the facts. `scripts/ingest.py` splits them by heading into 45 chunks and saves them with embeddings in `data/chunks.json`.
+1. **Data.** `data/*.md` holds the facts. `scripts/ingest.py` splits them by heading into 47 chunks and saves them with embeddings in `data/chunks.json`.
 2. **Search.** Each question is searched two ways: BM25 for matching words, and embeddings for matching meaning. Reciprocal rank fusion (k = 60) merges the two rankings, and the top 3 chunks are kept.
 3. **Answer.** An open-weight model, `openai/gpt-oss-120b` on Groq, answers from those chunks only, at temperature 0.
 4. **Check.** Code compares the numbers and known technology names in the reply with the chunks. If any are unsupported, or the model is unavailable, DJ.bot shows the closest section word for word instead.
 
-The embedding model, [`BAAI/bge-small-en-v1.5`](https://huggingface.co/BAAI/bge-small-en-v1.5) (MIT licence), runs inside the function. There is no vector database or RAG framework: 45 chunks fit in one small file, and BM25 and the fusion step are short enough to read in `rag/`.
+The embedding model, [`BAAI/bge-small-en-v1.5`](https://huggingface.co/BAAI/bge-small-en-v1.5) (MIT licence), runs inside the function. There is no vector database or RAG framework: 47 chunks fit in one small file, and BM25 and the fusion step are short enough to read in `rag/`.
 
 **Safety:** the API key is only in an environment variable, questions are limited to 200 characters, each visitor gets about 10 questions a minute, and answers are displayed as text, never as HTML.
 
@@ -32,10 +32,10 @@ Search quality on 36 answerable questions, from `python evals/run.py`:
 | Method | Recall@1 | Recall@3 | MRR | Median search time |
 | --- | --- | --- | --- | --- |
 | BM25 only | 58.3% | 75.0% | 0.661 | under 0.1 ms |
-| Embeddings only | **83.3%** | **94.4%** | **0.896** | 5.0 ms |
-| Hybrid (RRF) | 75.0% | 88.9% | 0.841 | 6.2 ms |
+| Embeddings only | **83.3%** | **94.4%** | **0.903** | 5.1 ms |
+| Hybrid (RRF) | 75.0% | 91.7% | 0.848 | 4.3 ms |
 
-Embeddings alone scored higher than hybrid here. In the top 3, that is 34 questions against 32, so the gap is small.
+Embeddings alone scored higher than hybrid here. In the top 3, that is 34 questions against 33, so the gap is small.
 
 How far to trust these numbers:
 
