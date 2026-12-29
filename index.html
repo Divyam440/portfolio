@@ -12,9 +12,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Divyam Joshi | Associate AI Software Developer" />
   <meta property="og:description" content="I build Generative AI and LLM-powered applications that solve real problems." />
-  <meta property="og:url" content="https://divyam440.github.io/portfolio/" />               <!-- EDIT: live URL -->
-  <meta property="og:image" content="https://divyam440.github.io/portfolio/photo.jpg" />   <!-- EDIT: preview image -->
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:url" content="https://divyamjoshi-portfolio.vercel.app/" />               <!-- EDIT: live URL -->
+  <meta property="og:image" content="https://divyamjoshi-portfolio.vercel.app/photo.jpg" />   <!-- EDIT: preview image -->
+  <meta property="og:image:width" content="414" />
+  <meta property="og:image:height" content="414" />
+  <meta property="og:image:alt" content="Photo of Divyam Joshi" />
+  <meta name="twitter:card" content="summary" />
 
   <!-- Favicon: inline SVG "DJ" monogram -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23070b16'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='700' font-size='28' fill='%2322d3ee'>DJ</text></svg>" />
@@ -310,7 +313,7 @@
     .code-bar span { margin-left: .6rem; font: .78rem var(--font-mono); color: #94a3c4; }
     .code-window pre { margin: 0; padding: 1.2rem 1.3rem; overflow-x: auto; font: .84rem/1.75 var(--font-mono); color: #cbd5e1; }
     .tk-k { color: #c084fc; } .tk-c { color: #fbbf24; } .tk-s { color: #4ade80; } .tk-f { color: #22d3ee; } .tk-m { color: #64748b; font-style: italic; }
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 3rem; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3rem; }
     .stat { text-align: center; padding: 1.4rem 1rem; }
     .stat strong { display: block; font: 700 2.4rem var(--font-display); color: var(--accent); line-height: 1.1; }
     .stat span { color: var(--muted); font-size: .9rem; }
@@ -371,7 +374,9 @@
     .pipeline span:last-child { border-color: var(--accent); color: var(--accent); }
     .project .bullets { flex: 1; margin-bottom: 1.1rem; font-size: .92rem; }
     .project .chips { margin-bottom: 1.3rem; }
-    .project-links { display: flex; gap: .6rem; flex-wrap: wrap; }
+    .project-links { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+    .code-private { display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; color: var(--muted); }
+    .code-private svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
     /* =====================================================================
        13. EDUCATION & CERTIFICATIONS
@@ -521,7 +526,7 @@
       .hero-grid, .about-grid, .edu-grid, .contact-grid { grid-template-columns: 1fr; }
       .photo-wrap { order: -1; width: min(210px, 55vw); margin-bottom: 1.5rem; }
       .orbit b { font-size: .65rem; padding: .25rem .5rem; }
-      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stats { grid-template-columns: repeat(3, 1fr); gap: .7rem; }
       .menu-btn { display: grid; }
       .resume-top, .kbd-btn kbd { display: none; }
       /* solid navbar on mobile so it's always visible */
@@ -689,7 +694,7 @@
           <h1 class="reveal" aria-label="Divyam Joshi"><span class="grad" id="hero-name" aria-hidden="true">Divyam Joshi</span></h1>
           <p class="hero-title reveal">Associate AI Software Developer | Generative AI · Python · React · Node.js</p>
           <p class="typing reveal" id="typing" aria-hidden="true"></p>
-          <p class="tagline reveal">I build Generative AI and LLM-powered applications that solve real problems.</p>
+          <p class="tagline reveal">I build LLM and RAG applications in Python and take them to production. Currently at TeamArcs, where I've shipped an adaptive survey engine and a health-assessment agent.</p>
           <div class="hero-cta reveal">
             <a class="btn btn-primary magnetic" href="#projects">View Projects</a>
             <a class="btn btn-ghost magnetic" href="#contact">Contact Me</a>
@@ -745,7 +750,7 @@
           <div>
             <p class="about-text reveal">
               I'm a <strong>Software Developer with 1+ year of experience</strong> building Generative AI and LLM-powered applications,
-              backed by full-stack projects in React, Node.js, and Python/PHP.
+              backed by full-stack projects in Python, React, and Node.js.
             </p>
             <p class="about-text reveal">
               I work comfortably across <strong>Python, SQL, REST APIs, and relational databases</strong>, and I take my work all the way
@@ -774,7 +779,6 @@
           <div class="card stat reveal"><strong data-count="1" data-suffix="+">1+</strong><span>Year Experience</span></div>
           <div class="card stat reveal"><strong data-count="2">2</strong><span>Production AI Apps</span></div>
           <div class="card stat reveal"><strong data-count="3" data-suffix="+">3+</strong><span>AI Projects</span></div>
-          <div class="card stat reveal"><strong data-count="7">7</strong><span>Certifications</span></div>
         </div>
       </div>
     </section>
@@ -797,27 +801,27 @@
         <div class="cards" id="skill-cards">
           <div class="card skill-card reveal">
             <h3><span class="skill-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span>Programming Languages</h3>
-            <div class="chips"><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">PHP</span><span class="chip">SQL</span></div>
+            <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">JavaScript</span><span class="chip">PHP</span></div>
           </div>
           <div class="card skill-card reveal">
             <h3><span class="skill-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 10h4v4h-4z"/></svg></span>AI / Generative AI</h3>
-            <div class="chips"><span class="chip">GenAI application development</span><span class="chip">LLM integration</span><span class="chip">Prompt engineering</span><span class="chip">Dynamic form/agent design</span><span class="chip">Image &amp; report analysis</span><span class="chip">NLP fundamentals</span><span class="chip">RAG</span></div>
-          </div>
-          <div class="card skill-card reveal">
-            <h3><span class="skill-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></span>Front-End</h3>
-            <div class="chips"><span class="chip">React.js</span><span class="chip">Next.js</span><span class="chip">Angular.js</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Tailwind CSS</span><span class="chip">Responsive UI/UX</span></div>
+            <div class="chips"><span class="chip">GenAI application development</span><span class="chip">LLM integration</span><span class="chip">RAG</span><span class="chip">Prompt engineering</span><span class="chip">Computer vision</span><span class="chip">Dynamic form/agent design</span><span class="chip">Image &amp; report analysis</span><span class="chip">NLP fundamentals</span></div>
           </div>
           <div class="card skill-card reveal">
             <h3><span class="skill-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></span>Back-End</h3>
-            <div class="chips"><span class="chip">Node.js</span><span class="chip">PHP</span><span class="chip">REST API design &amp; integration</span></div>
+            <div class="chips"><span class="chip">Python</span><span class="chip">REST API design &amp; integration</span><span class="chip">Node.js</span></div>
           </div>
           <div class="card skill-card reveal">
             <h3><span class="skill-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>Databases</h3>
-            <div class="chips"><span class="chip">MySQL</span><span class="chip">SQL Server</span><span class="chip">Relational database design</span><span class="chip">Apache XAMPP</span></div>
+            <div class="chips"><span class="chip">SQL Server</span><span class="chip">MySQL</span><span class="chip">Relational database design</span></div>
           </div>
           <div class="card skill-card reveal">
             <h3><span class="skill-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="m3.3 7.3 8.7 5 8.7-5M12 22V12"/></svg></span>DevOps &amp; Tools</h3>
             <div class="chips"><span class="chip">Docker</span><span class="chip">Linux/Ubuntu Server</span><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Containerization &amp; deployment</span></div>
+          </div>
+          <div class="card skill-card reveal">
+            <h3><span class="skill-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></span>Front-End</h3>
+            <div class="chips"><span class="chip">React.js</span><span class="chip">Next.js</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Tailwind CSS</span></div>
           </div>
           <div class="card skill-card reveal">
             <h3><span class="skill-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>Practices</h3>
@@ -857,7 +861,7 @@
     </section>
 
     <!-- ===================== PROJECTS =====================
-         EDIT: set each GitHub href. To show a Live Demo button, set its href and delete the `hidden` attribute.
+         These are company projects, so the code is private and no repo is linked. EDIT: to show a Live Demo button, set its href and delete the `hidden` attribute.
          data-tags controls which filter tab shows the card: llm, cv, rag -->
     <section id="projects">
       <div class="container">
@@ -892,7 +896,7 @@
             <div class="chips"><span class="chip">Python</span><span class="chip">RAG</span><span class="chip">NLP</span><span class="chip">SQL Server</span><span class="chip">Docker</span></div>
             <div class="project-links">
               <button class="btn btn-primary btn-sm" type="button" data-case="doc">Case study</button>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/divyam440" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub</a> <!-- EDIT: repo URL -->
+              <span class="code-private"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Company project · Private code</span>
               <a class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener" hidden>Live Demo ↗</a> <!-- EDIT: demo URL, then remove `hidden` -->
             </div>
           </article>
@@ -915,7 +919,7 @@
             <div class="chips"><span class="chip">Python</span><span class="chip">LLM Integration</span><span class="chip">Prompt Engineering</span></div>
             <div class="project-links">
               <button class="btn btn-primary btn-sm" type="button" data-case="survey">Case study</button>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/divyam440" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub</a> <!-- EDIT -->
+              <span class="code-private"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Company project · Private code</span>
               <a class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener" hidden>Live Demo ↗</a> <!-- EDIT -->
             </div>
           </article>
@@ -938,7 +942,7 @@
             <div class="chips"><span class="chip">Python</span><span class="chip">Computer Vision</span><span class="chip">Generative AI</span></div>
             <div class="project-links">
               <button class="btn btn-primary btn-sm" type="button" data-case="diet">Case study</button>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/divyam440" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub</a> <!-- EDIT -->
+              <span class="code-private"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Company project · Private code</span>
               <a class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener" hidden>Live Demo ↗</a> <!-- EDIT -->
             </div>
           </article>
@@ -959,10 +963,10 @@
                 <div class="card edu-card reveal"><div class="t-head"><div><h3>Bachelor of Computer Application (BCA)</h3><span class="t-company">Bharati Vidyapeeth Institute</span></div><span class="t-date">2022 – 2025 · CGPA 8.15</span></div></div>
               </div>
               <div class="t-item">
-                <div class="card edu-card reveal"><div class="t-head"><div><h3>Class XII</h3><span class="t-company">DAV</span></div><span class="t-date">2022 · 89%</span></div></div>
+                <div class="card edu-card reveal"><div class="t-head"><div><h3>Class XII</h3><span class="t-company">DAV</span></div><span class="t-date">2022</span></div></div>
               </div>
               <div class="t-item">
-                <div class="card edu-card reveal"><div class="t-head"><div><h3>Class X</h3><span class="t-company">DAV</span></div><span class="t-date">2020 · 87%</span></div></div>
+                <div class="card edu-card reveal"><div class="t-head"><div><h3>Class X</h3><span class="t-company">DAV</span></div><span class="t-date">2020</span></div></div>
               </div>
             </div>
             <div class="languages reveal">
@@ -976,11 +980,6 @@
             <ul class="cert-list">
               <li class="card cert reveal"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg></span><div>Full-Stack Development<small>Ducat</small></div></li>
               <li class="card cert reveal"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg></span><div>Software Engineering Job Simulation<small>Electronic Arts</small></div></li>
-              <li class="card cert reveal"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg></span><div>Developer &amp; Technology Job Simulation<small>Accenture</small></div></li>
-              <li class="card cert reveal"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg></span><div>UI/UX Design: Figma to HTML/CSS/JS<small>Udemy</small></div></li>
-              <li class="card cert reveal"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg></span><div>Technology Software Development<small>Citi</small></div></li>
-              <li class="card cert reveal"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg></span><div>Strategic &amp; Experience Design<small>BCG X</small></div></li>
-              <li class="card cert reveal"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg></span><div>Software Development<small>Datacom</small></div></li>
             </ul>
           </div>
         </div>
@@ -1541,7 +1540,7 @@
       { keys: ["hi", "hello", "hey", "namaste", "yo"],
         a: "Hey! 👋 I'm DJ.bot. Ask me about Divyam's <b>skills</b>, <b>experience</b>, <b>projects</b>, <b>education</b>, or how to get in <b>touch</b>." },
       { keys: ["skill", "stack", "tech", "language", "tools", "know", "python", "react", "node"],
-        a: "Core stack: <b>Python, JavaScript, PHP, SQL</b>.<br>AI: LLM integration, prompt engineering, RAG, NLP, image &amp; report analysis.<br>Web: React, Next.js, Angular, Node.js, REST APIs.<br>Ships with <b>Docker on Ubuntu</b>. <a href='#skills'>See all skills ↓</a>" },
+        a: "Core stack: <b>Python, Generative AI, LLMs, RAG</b>.<br>AI: LLM integration, prompt engineering, NLP, computer vision, image &amp; report analysis.<br>Also: SQL, JavaScript, React, Next.js, Node.js, REST APIs.<br>Ships with <b>Docker on Ubuntu</b>. <a href='#skills'>See all skills ↓</a>" },
       { keys: ["experience", "work", "job", "teamarcs", "company", "current", "role", "career"],
         a: "Divyam is an <b>Associate AI Software Developer at TeamArcs Technology</b> (Oct 2025 – Present): built a GenAI dynamic survey engine and a computer-vision dietary-assessment agent, both running in production on Docker + Ubuntu with SQL Server. <a href='#experience'>Details ↓</a>" },
       { keys: ["project", "built", "portfolio", "survey", "diet", "fitness", "presentation", "pptx", "deck"],
@@ -1549,13 +1548,13 @@
       { keys: ["rag", "llm", "genai", "generative", "ai", "prompt", "nlp", "vision"],
         a: "AI is the main focus: LLM integration with constrained, reliable outputs, RAG pipelines with NLP chunking, and computer vision combined with GenAI for personalized recommendations." },
       { keys: ["education", "degree", "bca", "college", "study", "cgpa", "school"],
-        a: "<b>BCA</b>, Bharati Vidyapeeth Institute (2022–2025), CGPA <b>8.15</b>. Plus 7 certifications from Ducat, EA, Accenture, Udemy, Citi, BCG X and Datacom. <a href='#education'>More ↓</a>" },
+        a: "<b>BCA</b>, Bharati Vidyapeeth Institute (2022–2025), CGPA <b>8.15</b>. Plus full-stack training at Ducat and Electronic Arts' software engineering job simulation. <a href='#education'>More ↓</a>" },
       { keys: ["contact", "email", "hire", "reach", "linkedin", "connect", "available", "opportunit"],
         a: `Divyam is open to opportunities! Email <a href="mailto:${EMAIL}">${EMAIL}</a> or connect on <a href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>.` },
       { keys: ["resume", "cv"],
         a: "You can grab the resume from the <b>Download Resume</b> button in the top bar." },
-      { keys: ["github", "code", "repo"],
-        a: `Code lives on <a href="${GITHUB}" target="_blank" rel="noopener">GitHub</a>.` },
+      { keys: ["github", "code", "repo", "source", "private"],
+        a: `The featured projects were built for a company, so their code is private. Each one has a <b>case study</b> you can open instead. <a href="#projects">View projects ↓</a><br>Divyam's profile is on <a href="${GITHUB}" target="_blank" rel="noopener">GitHub</a>.` },
       { keys: ["language", "hindi", "english", "gujarati", "speak"],
         a: "Speaks Hindi (native), Gujarati (native), and English (fluent)." },
       { keys: ["secret", "easter", "shortcut", "command"],
