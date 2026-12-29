@@ -847,7 +847,7 @@
                 <span class="t-date">Oct 2025 – Present</span>
               </div>
               <ul class="bullets">
-                <li>Engineered a Generative AI-powered dynamic survey engine in Python using LLM-driven logic to adapt follow-up questions in real time, increasing form relevance and completion rates versus static surveys.</li>
+                <li>Engineered a Generative AI-powered dynamic survey engine in Python using LLM-driven logic to adapt follow-up questions in real time.</li>
                 <li>Developed and deployed an AI-driven dietary-assessment agent that analyzes user photos and health reports using computer vision and generative AI to give personalized, data-backed recommendations.</li>
                 <li>Architected backend relational data storage in SQL Server for user profiles, survey responses, and AI-generated outputs across two production applications.</li>
                 <li>Containerized both applications with Docker and deployed them on Ubuntu Linux servers for consistent dev, staging, and production environments.</li>
@@ -908,13 +908,13 @@
             </div>
             <h3>Dynamic AI Survey Engine</h3>
             <p class="desc">Adaptive surveys that tailor each next question to the respondent.</p>
-            <div class="pipeline" aria-label="Pipeline: answer, LLM router, scoped question bank, next question">
-              <span>Answer</span><span>LLM router</span><span>Scoped bank</span><span>Next Q</span>
+            <div class="pipeline" aria-label="Pipeline: answer, answer checks, GPT model, follow-up question">
+              <span>Answer</span><span>Checks</span><span>GPT</span><span>Follow-up</span>
             </div>
             <ul class="bullets">
-              <li>Generates the next question in real time from previous answers, using LLM logic constrained to a predefined question bank.</li>
-              <li>Branching logic maps each answer to a scoped set of next questions, balancing personalization with consistency.</li>
-              <li>Improved completion and relevance compared to static, linear surveys.</li>
+              <li>Writes follow-up questions in real time from the respondent's answers, using GPT models.</li>
+              <li>Three modes: prepared questions only, AI follow-ups, or a hybrid of both. Answers are checked for abusive and off-topic content before they shape the next question.</li>
+              <li>Falls back to a ready-made question if the model fails, so the survey can continue.</li>
             </ul>
             <div class="chips"><span class="chip">Python</span><span class="chip">LLM Integration</span><span class="chip">Prompt Engineering</span></div>
             <div class="project-links">
@@ -1544,7 +1544,7 @@
       { keys: ["experience", "work", "job", "teamarcs", "company", "current", "role", "career"],
         a: "Divyam is an <b>Associate AI Software Developer at TeamArcs Technology</b> (Oct 2025 – Present): built a GenAI dynamic survey engine and a computer-vision dietary-assessment agent, both running in production on Docker + Ubuntu with SQL Server. <a href='#experience'>Details ↓</a>" },
       { keys: ["project", "built", "portfolio", "survey", "diet", "fitness", "presentation", "pptx", "deck"],
-        a: "Three highlights:<br>• <b>Document-to-Presentation Generator</b> (AI agents → PPTX)<br>• <b>Dynamic AI Survey Engine</b> (LLM-driven branching)<br>• <b>AI Dietary &amp; Fitness Agent</b> (vision + GenAI)<br><a href='#projects'>View projects ↓</a>" },
+        a: "Three highlights:<br>• <b>Document-to-Presentation Generator</b> (AI agents → PPTX)<br>• <b>Dynamic AI Survey Engine</b> (AI follow-up questions)<br>• <b>AI Dietary &amp; Fitness Agent</b> (vision + GenAI)<br><a href='#projects'>View projects ↓</a>" },
       { keys: ["rag", "llm", "genai", "generative", "ai", "prompt", "nlp", "vision"],
         a: "AI is the main focus: LLM integration with constrained, reliable outputs, AI agents with fact checks in code, and computer vision combined with GenAI for personalized recommendations." },
       { keys: ["education", "degree", "bca", "college", "study", "cgpa", "school"],
@@ -1740,16 +1740,16 @@
       survey: {
         kicker: "LLM · Prompt engineering",
         title: "Dynamic AI Survey Engine",
-        flow: ["User answer", "LLM-driven logic", "Scoped question subset", "Next question"],
+        flow: ["User answer", "Answer checks", "GPT model", "Follow-up question"],
         problem: "Static, linear surveys ask everyone the same questions, which hurts relevance and leads to drop-offs.",
         approach: [
-          "Built an adaptive survey system in Python that generates the next question in real time based on previous answers.",
-          "Constrained the LLM-driven logic to a predefined decision script and question bank instead of fully open-ended generation, keeping output reliable.",
-          "Designed branching logic so each answer maps to a scoped subset of possible next questions, balancing personalization with consistency across sessions.",
+          "An adaptive survey system in Python and FastAPI that writes follow-up questions in real time from the respondent's answers.",
+          "Three modes balance personalization with consistency: prepared questions only, AI follow-ups, or a hybrid of both, with a limit on the number of AI questions.",
+          "Answers are checked for abusive, off-topic and too-short content, and a ready-made question is used if the model fails.",
           "Stored survey responses in SQL Server and shipped the app to production with Docker on Ubuntu."
         ],
-        outcome: "Higher form relevance and completion rates compared with static, linear surveys, while every session stays consistent and predictable.",
-        stack: ["Python", "LLM Integration", "Prompt Engineering", "SQL Server", "Docker"]
+        outcome: "Surveys that can follow up on what each respondent says, with a prepared-questions mode for when everyone must be asked the same thing.",
+        stack: ["Python", "FastAPI", "OpenAI API", "Prompt Engineering", "SQL Server", "Celery", "Redis", "Docker"]
       },
       diet: {
         kicker: "Computer vision · GenAI",
