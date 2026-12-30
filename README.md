@@ -6,11 +6,11 @@ The page is plain **HTML, CSS and vanilla JavaScript**, with no frameworks and n
 
 ## Features
 
-- Animated neural-network hero background, typing effect and scroll-reveal animations
-- Light / dark theme with an animated switch
-- **DJ.bot**: a RAG chat assistant that answers from my portfolio data and shows its sources
-- Command palette (`Ctrl/⌘ + K`) for quick navigation
-- Project filters and case-study pop-ups
+- **DJ.bot**: a RAG chat assistant that answers from my portfolio data, remembers follow-ups and links each answer to its sources
+- "Ask" box at the top of the page that opens DJ.bot with the question
+- Project rows with a step-by-step diagram of how each system works, plus case-study pop-ups and filters
+- Key facts for recruiters: location, notice period and work type
+- Light / dark theme, and a command palette (`Ctrl/⌘ + K`) for quick navigation
 - Fully responsive, keyboard accessible, and respects `prefers-reduced-motion`
 - Print-friendly layout (`Ctrl + P`)
 
