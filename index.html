@@ -541,7 +541,7 @@
     .cmdk-foot { display: flex; gap: 1.2rem; padding: .6rem 1.1rem; border-top: 1px solid var(--border); font-size: .75rem; color: var(--muted); }
 
     /* =====================================================================
-       17d. CASE-STUDY DIALOG + MATRIX EASTER EGG
+       17d. CASE-STUDY DIALOG
        ===================================================================== */
     .case { width: min(720px, calc(100% - 2rem)); max-height: 86vh; padding: 0; border: 1px solid var(--border); border-radius: 18px; background: var(--card); color: var(--text); box-shadow: var(--shadow); }
     .case[open] { animation: pop .25s ease-out; }
@@ -555,8 +555,6 @@
     .case-body > p { color: var(--muted); }
     .case-body .chips { margin-top: 1.4rem; }
 
-    #matrix { position: fixed; inset: 0; z-index: 600; background: #000; cursor: pointer; }
-    #matrix[hidden] { display: none; }
 
     /* =====================================================================
        18. SCROLL REVEAL (uses `translate` so it never fights hover transforms)
@@ -667,7 +665,7 @@
     @media print {
       header, .loader, .scroll-progress, .cursor-glow, #neural, .scroll-cue, .marquee, .chat-fab, .chat, .to-top,
       .filters, .skill-tools, .cmdk-backdrop, .toasts, .project-links, .socials, .footer-hint, footer .btn,
-      form.contact-form, #matrix, .orbit, .status, .typing, .photo-wrap, .stats { display: none !important; }
+      form.contact-form, .orbit, .status, .typing, .photo-wrap, .stats { display: none !important; }
       :root, [data-theme] { --bg: #fff; --bg-alt: #fff; --card: #fff; --card-2: #fff; --text: #000; --muted: #333; --border: #ccc; }
       body { background: #fff; color: #000; }
       main, header { container-type: normal; }
@@ -696,10 +694,10 @@
   <!-- ===================== PRELOADER ===================== -->
   <div class="loader" id="loader" aria-hidden="true">
     <div class="loader-box">
-      <p>&gt; loading model weights...</p>
-      <p>&gt; connecting LLM pipeline...</p>
-      <p>&gt; compiling portfolio.html...</p>
-      <p>&gt; ready. hello, world 👋</p>
+      <p>&gt; loading projects...</p>
+      <p>&gt; loading skills...</p>
+      <p>&gt; waking up the AI assistant...</p>
+      <p>&gt; ready. welcome 👋</p>
       <div class="loader-bar"><span></span></div>
     </div>
   </div>
@@ -833,7 +831,7 @@
         <div class="stats">
           <div class="card stat reveal"><strong data-count="1" data-suffix="+">1+</strong><span>Year of Experience</span></div>
           <div class="card stat reveal"><strong data-count="2">2</strong><span>Live AI Apps</span></div>
-          <div class="card stat reveal"><strong data-count="3" data-suffix="+">3+</strong><span>AI Projects</span></div>
+          <div class="card stat reveal"><strong data-count="3">3</strong><span>AI Projects</span></div>
         </div>
       </div>
     </section>
@@ -1114,8 +1112,8 @@
   <!-- ===================== FOOTER ===================== -->
   <footer>
     <div class="container footer-inner">
-      <p>© 2026 Divyam Joshi. Built with HTML, CSS &amp; JavaScript.</p>
-      <span class="footer-hint">Tip: press <kbd id="kbd-hint-2">Ctrl K</kbd> to navigate · psst, try the Konami code</span>
+      <p>© Divyam Joshi. Built with HTML, CSS &amp; JavaScript.</p>
+      <span class="footer-hint">Tip: press <kbd id="kbd-hint-2">Ctrl K</kbd> to search this site</span>
       <div class="socials">
         <a href="https://github.com/divyam440" target="_blank" rel="noopener" aria-label="GitHub (opens in new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
         <a href="https://linkedin.com/in/divyam-joshi-630a06270" target="_blank" rel="noopener" aria-label="LinkedIn (opens in new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
@@ -1143,9 +1141,6 @@
       <div class="case-body" id="case-body"></div>
     </div>
   </dialog>
-
-  <!-- Easter egg: Konami code (↑ ↑ ↓ ↓ ← → ← → B A) or "Matrix mode" in the Ctrl+K menu -->
-  <canvas id="matrix" aria-hidden="true" hidden></canvas>
 
   <!-- ===================== DJ.bot CHAT WIDGET ===================== -->
   <button class="chat-fab" id="chat-fab" type="button" aria-expanded="false" aria-controls="chat">
@@ -1820,8 +1815,7 @@
       { group: "Link", label: "Open GitHub", run: () => window.open(GITHUB, "_blank", "noopener") },
       { group: "Link", label: "Open LinkedIn", run: () => window.open(LINKEDIN, "_blank", "noopener") },
       { group: "Link", label: "Send an email", run: () => { location.href = "mailto:" + EMAIL; } },
-      { group: "Action", label: "Print / save as PDF", run: () => window.print() },
-      { group: "Fun", label: "Matrix mode", run: () => startMatrix() }
+      { group: "Action", label: "Print / save as PDF", run: () => window.print() }
     ];
     const cmdk = $("#cmdk"), cmdInput = $("#cmdk-input"), cmdList = $("#cmdk-list");
     let filtered = COMMANDS, active = 0, lastFocus = null;
@@ -1881,16 +1875,8 @@
     /* =====================================================================
        16. GLOBAL KEYBOARD SHORTCUTS
        ===================================================================== */
-    const KONAMI = ["arrowup", "arrowup", "arrowdown", "arrowdown", "arrowleft", "arrowright", "arrowleft", "arrowright", "b", "a"];
-    let konamiPos = 0;
-
     document.addEventListener("keydown", e => {
-      if (matrixRunning) { stopMatrix(); return; }       // any key exits matrix mode
-
       const key = (e.key || "").toLowerCase();
-      konamiPos = key === KONAMI[konamiPos] ? konamiPos + 1 : (key === KONAMI[0] ? 1 : 0);
-      if (konamiPos === KONAMI.length) { konamiPos = 0; startMatrix(); return; }
-
       if (caseDialog.open) return;                       // native <dialog> handles its own Esc
       const typing = /input|textarea/i.test(document.activeElement.tagName);
       if ((e.ctrlKey || e.metaKey) && key === "k") {
@@ -1948,9 +1934,10 @@
           "Built an agent that accepts a user-uploaded photo and health data to estimate obesity level and body-composition indicators.",
           "Combined image-based analysis with health-report data to flag key nutritional and fitness gaps.",
           "Used generative AI to turn the assessment into personalized diet plans and exercise routines tailored to the user's budget, current condition and goals.",
+          "Added a review step: a dietitian checks the dietary profiles, the plans and the photo results.",
           "Deployed to production with SQL Server storage for profiles and AI outputs, containerized with Docker on Ubuntu."
         ],
-        outcome: "Individualized, data-backed health guidance instead of generic advice.",
+        outcome: "Individualized diet and fitness guidance, reviewed by a dietitian. The results are estimates, not medical advice.",
         stack: ["Python", "Computer Vision", "Generative AI", "SQL Server", "Docker"]
       }
     };
@@ -1973,42 +1960,6 @@
     $("#case-close").addEventListener("click", () => caseDialog.close());
     caseDialog.addEventListener("click", e => { if (e.target === caseDialog) caseDialog.close(); }); // click on backdrop
 
-    /* =====================================================================
-       19. MATRIX EASTER EGG
-       ===================================================================== */
-    const matrix = $("#matrix"), mctx = matrix.getContext("2d");
-    let matrixRunning = false, matrixRaf = null, matrixTimer = null;
-    function startMatrix() {
-      if (reduceMotion) { toast("Matrix mode is off because reduced motion is enabled"); return; }
-      if (matrixRunning) return;
-      matrixRunning = true;
-      matrix.hidden = false;
-      const w = matrix.width = innerWidth, h = matrix.height = innerHeight;
-      const size = 16, glyphs = "アカサタナハマヤラワ0123456789ABCDEF<>/{}=+";
-      const drops = Array.from({ length: Math.ceil(w / size) }, () => Math.random() * -40);
-      mctx.fillStyle = "#000"; mctx.fillRect(0, 0, w, h);
-      mctx.font = `${size}px "JetBrains Mono", monospace`;
-      let frame = 0;
-      (function rain() {
-        if (frame++ % 2 === 0) {   // draw every other frame for a classic, slower fall
-          mctx.fillStyle = "rgba(0, 0, 0, .08)"; mctx.fillRect(0, 0, w, h);
-          mctx.fillStyle = `rgb(${accentRGB})`;
-          drops.forEach((y, i) => {
-            mctx.fillText(glyphs[(Math.random() * glyphs.length) | 0], i * size, y * size);
-            drops[i] = y * size > h && Math.random() > .975 ? 0 : y + 1;
-          });
-        }
-        matrixRaf = requestAnimationFrame(rain);
-      })();
-      toast("Wake up, Neo… (click or press any key to exit)");
-      matrixTimer = setTimeout(stopMatrix, 9000);
-    }
-    function stopMatrix() {
-      matrixRunning = false;
-      cancelAnimationFrame(matrixRaf); clearTimeout(matrixTimer);
-      matrix.hidden = true;
-    }
-    matrix.addEventListener("click", stopMatrix);
 
   })();
   </script>

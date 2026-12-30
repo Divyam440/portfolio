@@ -7,9 +7,9 @@ The page is plain **HTML, CSS and vanilla JavaScript**, with no frameworks and n
 ## Features
 
 - **DJ.bot**: a RAG chat assistant that answers from my portfolio data and remembers follow-ups. It docks beside the page, and clicking a source highlights that section while the chat stays open
-- "Ask" box at the top of the page that opens DJ.bot with the question
-- Project rows with a step-by-step diagram of how each system works, plus case-study pop-ups and filters
-- Key facts for recruiters: location, notice period and work type
+- "Ask My AI Assistant" button at the top of the page that opens DJ.bot
+- Project cards that explain each project in plain English first, then the technical details, plus case-study pop-ups and filters
+- "At a glance" card for recruiters: current role, location, notice period, work type and education
 - Light / dark theme, and a command palette (`Ctrl/⌘ + K`) for quick navigation
 - Fully responsive, keyboard accessible, and respects `prefers-reduced-motion`
 - Print-friendly layout (`Ctrl + P`)
