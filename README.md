@@ -32,8 +32,8 @@ Search quality on 36 answerable questions, from `python evals/run.py`:
 | Method | Recall@1 | Recall@3 | MRR | Median search time |
 | --- | --- | --- | --- | --- |
 | BM25 only | 58.3% | 75.0% | 0.661 | under 0.1 ms |
-| Embeddings only | **83.3%** | **94.4%** | **0.903** | 5.1 ms |
-| Hybrid (RRF) | 75.0% | 91.7% | 0.848 | 4.3 ms |
+| Embeddings only | **83.3%** | **94.4%** | **0.903** | 3.7 ms |
+| Hybrid (RRF) | 75.0% | 91.7% | 0.848 | 4.0 ms |
 
 Embeddings alone scored higher than hybrid here. In the top 3, that is 34 questions against 33, so the gap is small.
 
@@ -43,12 +43,23 @@ How far to trust these numbers:
 - Some data wording and search rules were changed after seeing results on these questions, so the scores are probably optimistic.
 - Times are for search only, on a local Windows PC, not on Vercel.
 
-| Answer quality (46 questions, 10 of them unanswerable) | Result |
-| --- | --- |
-| Answers supported by their sources | Not measured yet |
-| Unanswerable questions refused | Not measured yet |
+Answer quality, from one run of `python evals/run.py --answers` on all 46 questions:
 
-Before the language model is called, a relevance check stops 2 of the 10 unanswerable questions. The other 8 depend on the model saying it doesn't know.
+| Check | Result |
+| --- | --- |
+| Answerable questions answered clearly and supported by the data | 32 of 36 |
+| Unanswerable questions declined | 10 of 10 |
+
+An AI coding assistant judged these answers by reading them. A person has not checked them yet. The four misses were:
+
+- One false answer: it said no expert reviews diet plans, when a dietitian does.
+- One unclear answer about photos.
+- One "I don't know" when the data had the answer.
+- One correct reply blocked by the number check because of list numbering.
+
+The prompt, the reply check and one data section were changed after this run. Spot checks fixed the false answer and the blocked reply, but the full test has not been repeated yet, so the table shows the scores from before those fixes.
+
+Before the language model is called, a relevance check stops 2 of the 10 unanswerable questions. The other 8 depend on the model saying it doesn't know. The free Groq plan allows 100 requests a day. After that, DJ.bot shows the closest section instead.
 
 ## Run locally
 

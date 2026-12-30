@@ -1,7 +1,7 @@
 # AI Dietary & Fitness Assessment Agent
 
 ## Dietary Agent: overview
-The AI Dietary & Fitness Assessment Agent accepts a user's photo, body measurements and health data. It estimates body-composition indicators, flags nutrition and fitness gaps, and generates diet and exercise plans. The results are estimates, not medical advice.
+The AI Dietary & Fitness Assessment Agent accepts a user's photo, body measurements and health data. It estimates body-composition indicators, flags nutrition and fitness gaps, and generates diet and exercise plans. A dietitian reviews AI-generated dietary profiles before use. The results are estimates, not medical advice.
 
 ## Dietary Agent: computer vision
 The Dietary Agent uses computer vision to analyze the user's photo, together with GPT-4o mini, a transformer model from OpenAI that accepts images and text.
