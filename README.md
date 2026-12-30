@@ -16,7 +16,7 @@ The page is plain **HTML, CSS and vanilla JavaScript**, with no frameworks and n
 
 ## How DJ.bot works
 
-1. **Data.** `data/*.md` holds the facts. `scripts/ingest.py` splits them by heading into 51 chunks and saves them with embeddings in `data/chunks.json`.
+1. **Data.** `data/*.md` holds the facts. `scripts/ingest.py` splits them by heading into 52 chunks and saves them with embeddings in `data/chunks.json`.
 2. **Remember.** If the question follows an earlier one, a small model (`openai/gpt-oss-20b`) rewrites it to make sense alone: "What database does it use?" becomes "What database does the Survey Engine use?". The browser sends the last two turns, and the server stores nothing.
 3. **Search.** Obvious typos are fixed, then the question is searched two ways: BM25 for matching words, and embeddings for matching meaning. Reciprocal rank fusion (k = 60) merges the two rankings.
 4. **Rerank.** A cross-encoder reads the question together with each of the best 10 chunks and keeps the best 3.
@@ -24,29 +24,29 @@ The page is plain **HTML, CSS and vanilla JavaScript**, with no frameworks and n
 6. **Answer.** An open-weight model, `openai/gpt-oss-120b` on Groq, answers from those chunks only, at temperature 0.
 7. **Check.** Code compares the numbers and known technology names in the reply with the chunks. If any are unsupported, or the model is unavailable, DJ.bot shows the closest section word for word instead.
 
-The embedding model is [`BAAI/bge-small-en-v1.5`](https://huggingface.co/BAAI/bge-small-en-v1.5) (MIT licence), fine-tuned on 188 questions about this portfolio. The reranker is [`cross-encoder/ms-marco-MiniLM-L6-v2`](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2) (Apache 2.0). Both run inside the function. There is no vector database or RAG framework: 51 chunks fit in one small file, and each step is short enough to read in `rag/`.
+The embedding model is [`BAAI/bge-small-en-v1.5`](https://huggingface.co/BAAI/bge-small-en-v1.5) (MIT licence), fine-tuned on 188 questions about this portfolio. The reranker is [`cross-encoder/ms-marco-MiniLM-L6-v2`](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2) (Apache 2.0). Both run inside the function. There is no vector database or RAG framework: 52 chunks fit in one small file, and each step is short enough to read in `rag/`.
 
 **Safety:** the API key is only in an environment variable, questions are limited to 200 characters, each visitor gets about 10 questions a minute, and answers are displayed as text, never as HTML.
 
 ## Scoreboard
 
-Search quality from `python evals/run.py --held-out`, on 106 answerable questions that were not used for training:
+Search quality from `python evals/run.py --held-out`, on 113 answerable questions that were not used for training:
 
 | Method | Recall@1 | Recall@3 | MRR | Median search time |
 | --- | --- | --- | --- | --- |
-| BM25 only | 67.9% | 84.0% | 0.764 | under 0.1 ms |
-| Embeddings only (fine-tuned) | **85.8%** | **98.1%** | **0.922** | 5.2 ms |
-| Hybrid (RRF) | 77.4% | 91.5% | 0.858 | 5.2 ms |
-| Hybrid + reranker (used by DJ.bot) | 84.0% | 97.2% | 0.907 | 86 ms |
+| BM25 only | 69.9% | 85.0% | 0.779 | about 0.1 ms |
+| Embeddings only (fine-tuned) | **85.8%** | **98.2%** | **0.922** | 5.7 ms |
+| Hybrid (RRF) | 77.9% | 92.0% | 0.859 | 5.6 ms |
+| Hybrid + reranker (used by DJ.bot) | 85.0% | 97.3% | 0.913 | 106 ms |
 
-The fine-tuned embeddings alone scored slightly higher than the full pipeline: 104 questions against 103 in the top 3. The reranker clearly improves hybrid search, but it doesn't beat the fine-tuned model here.
+The fine-tuned embeddings alone scored slightly higher than the full pipeline: 111 questions against 110 in the top 3. The reranker clearly improves hybrid search, but it doesn't beat the fine-tuned model here.
 
 What each upgrade changed:
 
 | Upgrade | Test | Before | After |
 | --- | --- | --- | --- |
 | Conversation memory | 24 follow-up questions, Recall@1 | 75.0% | 87.5% |
-| Answerability classifier | 35 held-out unanswerable questions stopped before the LLM | not measured | 7, with 0 of 106 good questions blocked |
+| Answerability classifier | 35 held-out unanswerable questions stopped before the LLM | not measured | 6, with 0 of 113 good questions blocked |
 | Reranker | Held-out Recall@3, before fine-tuning | 90.4% (hybrid) | 95.7% |
 | Fine-tuned embeddings | Held-out Recall@3, embeddings only | 89.4% | 97.9% |
 
@@ -57,11 +57,12 @@ How far to trust these numbers:
 - An AI coding assistant wrote the training and held-out questions and their labels, in a similar style. A person has not checked them, and real visitors may ask differently.
 - After the first held-out run, the wording of the contact section was changed because contact questions were borderline. Before that change, the pipeline scored 81.9% and 95.7%.
 - The classifier first stopped 21 of 40. Off-topic questions were then replaced with ones HR might ask, which are harder, and four new sections (notice period, location, work type, salary) made some of them answerable. The wording of two of those sections was adjusted after a test run.
-- The reranker and fine-tuning rows in the upgrade table were measured on 94 questions, before the four new sections.
+- The reranker and fine-tuning rows in the upgrade table were measured on 94 questions, before the new sections.
+- A section on machine learning study topics was added last, and the classifier was trained again. The search model was not fine-tuned on that section. Two of its test questions, about TensorFlow and PyTorch, were once training examples of unanswerable questions for the earlier classifier.
 - The memory test ran before the search model was fine-tuned.
 - Times are for search only, on a local Windows PC, not on Vercel. Memory adds about half a second to follow-up questions.
 
-Answer quality, from one run of `python evals/run.py --answers` on the 46 questions of the first test set, after all four upgrades but before the four new sections:
+Answer quality, from one run of `python evals/run.py --answers` on the 46 questions of the first test set, after all four upgrades but before the new sections:
 
 | Check | Result |
 | --- | --- |

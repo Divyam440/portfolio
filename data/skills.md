@@ -6,6 +6,9 @@ Divyam programs in Python, SQL, JavaScript and PHP. Python is their main languag
 ## AI skills
 Divyam's AI skills are GenAI application development, LLM integration, AI agents, prompt engineering, computer vision, NLP fundamentals, dynamic form and agent design, and image and report analysis.
 
+## Machine learning topics
+Divyam is currently learning machine learning and deep learning: Logistic Regression, Random Forest, XGBoost, K-Means, PCA, CNN, RNN, LSTM, Transformers and fine-tuning concepts, with practice in PyTorch and TensorFlow. These are study topics, not tools used in the three main company projects.
+
 ## Back-end skills
 Divyam builds back ends with Python, FastAPI and Node.js, and designs and integrates REST APIs. All three main projects have FastAPI back ends.
 

@@ -65,6 +65,7 @@ t: What did Divyam do at Ducat?
 t: Tell me about the Citi certificate
 h: Any professional certifications?
 h: Did they take a full-stack course?
+h: Did Divyam work at Citi?
 # experience#associate-ai-software-developer-at-teamarcs-technology
 t: Where does Divyam work now?
 t: What is Divyam's job title?
@@ -107,6 +108,7 @@ t: Does the diet app create workout plans?
 t: Is the diet app giving medical advice?
 h: Explain the AI Dietary & Fitness Assessment Agent
 h: What do I get out of the fitness app?
+h: Can I type my health details into the diet app instead of uploading a report?
 # projects/dietary-agent#dietary-agent-computer-vision
 t: Which model looks at the photo in the diet app?
 t: How does the dietary agent see images?
@@ -310,6 +312,12 @@ t: Does Divyam have LLM integration skills?
 t: What are Divyam's generative AI strengths?
 h: Has Divyam got computer vision and agent skills?
 h: What can Divyam do in artificial intelligence?
+# skills#machine-learning-topics
+h: Has Divyam used TensorFlow?
+h: Does Divyam know PyTorch?
+h: Does Divyam know machine learning?
+h: Is Divyam familiar with XGBoost and Random Forest?
+h: What deep learning topics is Divyam studying?
 # skills#back-end-skills
 t: Does Divyam know FastAPI?
 t: What back-end frameworks does Divyam use?
@@ -375,8 +383,6 @@ t: Has Divyam used C++?
 t: Does Divyam know MongoDB?
 t: Has Divyam worked with PostgreSQL?
 t: Does Divyam use LangChain?
-t: Has Divyam used TensorFlow?
-t: Does Divyam know PyTorch?
 t: Can Divyam use Tableau?
 t: Has Divyam built Android apps?
 t: Does Divyam know Swift?
