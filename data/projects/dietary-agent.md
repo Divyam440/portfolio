@@ -4,7 +4,7 @@
 The AI Dietary & Fitness Assessment Agent accepts a user's photo, body measurements and health data. It estimates body-composition indicators, flags nutrition and fitness gaps, and generates diet and exercise plans. A dietitian reviews AI-generated dietary profiles before use. The results are estimates, not medical advice.
 
 ## Dietary Agent: computer vision
-The Dietary Agent uses computer vision to analyze the user's photo, together with GPT-4o mini, a transformer model from OpenAI that accepts images and text.
+The Dietary Agent's computer vision uses GPT-4o mini, a transformer model from OpenAI that accepts images and text, to analyze the user's photo.
 
 ## Dietary Agent: four-step photo analysis
 The photo analysis runs in four steps. The first checks photo quality, such as lighting, angle and clothing. The second describes the photo. The third writes the analysis and action plan. The fourth turns the result into structured JSON.
@@ -16,7 +16,7 @@ BMI, body-fat estimates and calorie targets are calculated in Python with formul
 The Dietary Agent rejects photos that are too unclear to analyze, gives a confidence score, and flags uncertain results for review. For dietary profiles, invalid model output is retried once, and known allergies are checked again in code.
 
 ## Dietary Agent: human review
-AI-generated dietary profiles go to a dietitian, who approves or rejects them before use.
+AI-generated dietary profiles start as pending and go to a dietitian, who approves them, rejects them or asks for changes before use. This review is for dietary profiles.
 
 ## Dietary Agent: testing
 The Dietary Agent has an evaluation set that tests areas such as food allergies and drug-food interactions.
