@@ -371,8 +371,11 @@
     .msg.bot { max-width: 60ch; }
     @keyframes msg-in { from { opacity: 0; transform: translateY(8px); } }
     .msg-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .7rem; }
-    .source { font-size: .8rem; line-height: 1.4; padding: .22rem .6rem; border-radius: 7px; border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; text-align: left; transition: color .2s, border-color .2s; }
+    .foot-label { width: 100%; color: var(--muted); font-size: .8rem; }
+    .source { display: inline-flex; align-items: center; gap: .35rem; font-size: .8rem; line-height: 1.4; padding: .22rem .6rem; border-radius: 7px; border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; text-align: left; transition: color .2s, border-color .2s; }
     .source:hover { color: var(--accent); border-color: var(--accent); }
+    .source svg { width: 12px; height: 12px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .source.shown { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
     .msg-foot .copy { width: 28px; height: 28px; }
     .msg-foot .copy svg { width: 15px; height: 15px; }
     .thinking { display: flex; align-items: center; gap: .65rem; color: var(--muted); }
@@ -390,6 +393,10 @@
     .send:disabled { opacity: .35; cursor: default; }
     .send svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .chat-note { padding: .6rem 1rem .8rem; color: var(--muted); font-size: .77rem; text-align: center; }
+
+    /* Part of the page that a chat source points to */
+    .spot { border-radius: var(--radius); animation: spot 2.6s ease-out; }
+    @keyframes spot { 0%, 60% { box-shadow: 0 0 0 3px var(--accent), 0 0 0 10px var(--accent-soft); } 100% { box-shadow: 0 0 0 3px transparent, 0 0 0 10px transparent; } }
 
     /* =====================================================================
        14. COMMAND PALETTE (Ctrl/⌘ + K)
@@ -438,13 +445,14 @@
     /* =====================================================================
        17. RESPONSIVE
        ===================================================================== */
-    @media (max-width: 1080px) { .logo-text { display: none; } .hero-grid { gap: 3rem; grid-template-columns: minmax(0, 1fr) 280px; } }
-    @media (max-width: 960px) {
+    /* Page content reacts to the width of <main>/<header>, not the window, because the docked chat makes them narrower */
+    main, header { container-type: inline-size; }
+    @container (max-width: 1080px) { .logo-text { display: none; } .hero-grid { gap: 3rem; grid-template-columns: minmax(0, 1fr) 280px; } }
+    @container (max-width: 960px) {
       section { padding: 5rem 0; }
       .menu-btn { display: grid; }
       .resume-top, .kbd-btn kbd { display: none !important; }
       .logo-text { display: inline; }
-      header, header.scrolled { background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--border); }
       .kbd-btn { width: 38px; padding: 0; justify-content: center; }
       .nav-links { position: absolute; top: var(--header-h); left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--border); max-height: 0; overflow: hidden; visibility: hidden; transition: max-height .35s ease, visibility .35s; }
       .nav-links.open { max-height: 520px; visibility: visible; box-shadow: var(--shadow); }
@@ -453,36 +461,60 @@
       .nav-links .mobile-only { display: block; }
       .split, .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
       .split .section-head { position: static; }
-      .project { grid-template-columns: minmax(0, 1fr); }
-      .flow { border-left: 0; border-top: 1px solid var(--border); }
       .cards { grid-template-columns: 1fr 1fr; }
       .facts { grid-template-columns: 1fr 1fr; }
       .facts div { padding: 1.1rem 1rem 1.1rem 0; border-left: 0; }
       .facts div:nth-child(n+3) { border-top: 1px solid var(--border); padding-bottom: 2rem; }
     }
-    @media (hover: none) { .footer-hint { display: none; } }   /* shortcut hints are useless on touch screens */
-    @media (max-width: 720px) {
+    @container (max-width: 860px) {
+      .project { grid-template-columns: minmax(0, 1fr); }
+      .flow { border-left: 0; border-top: 1px solid var(--border); }
+    }
+    @container (max-width: 720px) {
       #hero { padding-top: calc(var(--header-h) + 2.2rem); }
       .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
       .photo-wrap { order: -1; width: 112px; }
       .photo { box-shadow: 0 0 0 1px var(--border); }
-      .contact-row .label { width: 100%; }
       .status { margin-bottom: 1rem; }
       .ask { margin-top: 2.6rem; padding: 1.1rem; }
       .hero-cta .btn { flex: 1 1 40%; }
-      .cards { grid-template-columns: minmax(0, 1fr); }
-      .skill-card.wide { grid-column: auto; }
+      .skill-card.wide { grid-column: 1 / -1; }
       .skill-tools { flex: 1 1 100%; }
       .project-main { padding: 1.5rem 1.35rem; }
       .flow { padding: 1.6rem 1.35rem; }
       form.contact-form { padding: 1.35rem; }
+      .contact-row .label { width: 100%; }
       .stats { gap: 1rem; }
       .filters { width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
       .filter { white-space: nowrap; flex: none; }
+    }
+    @container (max-width: 540px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 960px) {
+      header, header.scrolled { background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--border); }
+    }
+    @media (hover: none) { .footer-hint { display: none; } }   /* shortcut hints are useless on touch screens */
+    @media (max-width: 720px) {
       .chat-fab { right: 1rem; bottom: 1rem; }
       .to-top { right: 1rem; bottom: 4.9rem; }
       .footer-inner { flex-direction: column; text-align: center; }
     }
+
+    /* Big screens: the chat docks on the right and the page moves left, so both stay visible */
+    @media (min-width: 900px) and (min-height: 561px) {
+      body { --dock: 420px; }
+      body.chat-big { --dock: min(600px, 48vw); }
+      body.chat-open main, body.chat-open footer { margin-right: var(--dock); }
+      body.chat-open header { right: var(--dock); }
+      .chat, .chat.wide { inset: 0 0 0 auto; width: var(--dock); height: auto; border-width: 0 0 0 1px; border-radius: 0; box-shadow: none; transition: none; animation: dock-in .3s var(--ease); }
+    }
+    /* Tablets: the chat takes the bottom half */
+    @media (min-width: 601px) and (max-width: 899px) and (min-height: 561px) {
+      .chat, .chat.wide { inset: auto 0 0 0; width: 100%; height: 50vh; height: 50dvh; border-width: 1px 0 0; border-radius: 18px 18px 0 0; animation: sheet-up .25s ease-out; }
+      body.chat-open footer { margin-bottom: 50vh; }
+      #chat-wide { display: none; }
+    }
+    @keyframes dock-in { from { opacity: 0; transform: translateX(40px); } }
+
     /* Chat on phones / short screens: full-screen sheet like a messaging app */
     @media (max-width: 600px), (max-height: 560px) {
       .chat, .chat.wide { inset: 0; width: 100%; height: 100vh; height: 100dvh; border: 0; border-radius: 0; z-index: 250; animation: sheet-up .25s ease-out; }
@@ -501,6 +533,7 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .reveal { opacity: 1; translate: none; }
+      .spot { outline: 3px solid var(--accent); outline-offset: 4px; }
     }
 
     /* =====================================================================
@@ -510,6 +543,8 @@
       header, .scroll-progress, #neural, .chat-fab, .chat, .to-top, .filters, .skill-tools, .cmdk-backdrop, .toasts, .project-links, .hero-cta,
       .footer-hint, footer .btn, form.contact-form, #matrix, .status, .photo-wrap, .stats, .ask, .flow, #copy-email { display: none !important; }
       :root, [data-theme] { --bg: #fff; --card: #fff; --card-2: #fff; --text: #000; --muted: #333; --border: #ccc; --accent: #000; }
+      main, header { container-type: normal; }
+      body main, body footer { margin-right: 0 !important; }
       section, #hero { padding: 1rem 0; }
       .split, .hero-grid, .contact-grid, .project { display: block; }
       .section-head { position: static !important; margin-bottom: .6rem !important; }
@@ -668,31 +703,31 @@
         </div>
 
         <div class="cards" id="skill-cards">
-          <div class="card skill-card main wide reveal">
+          <div id="s-ai" class="card skill-card main wide reveal">
             <h3>AI and Generative AI</h3>
             <div class="chips"><span class="chip">GenAI application development</span><span class="chip">LLM integration</span><span class="chip">AI agents</span><span class="chip">Prompt engineering</span><span class="chip">Computer vision</span><span class="chip">Dynamic form/agent design</span><span class="chip">Image &amp; report analysis</span><span class="chip">NLP fundamentals</span></div>
           </div>
-          <div class="card skill-card reveal">
+          <div id="s-lang" class="card skill-card reveal">
             <h3>Programming languages</h3>
             <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">JavaScript</span><span class="chip">PHP</span></div>
           </div>
-          <div class="card skill-card reveal">
+          <div id="s-back" class="card skill-card reveal">
             <h3>Back-end</h3>
             <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">REST API design &amp; integration</span><span class="chip">Node.js</span></div>
           </div>
-          <div class="card skill-card reveal">
+          <div id="s-db" class="card skill-card reveal">
             <h3>Databases</h3>
             <div class="chips"><span class="chip">SQL Server</span><span class="chip">MySQL</span><span class="chip">Relational database design</span></div>
           </div>
-          <div class="card skill-card reveal">
+          <div id="s-devops" class="card skill-card reveal">
             <h3>DevOps and tools</h3>
             <div class="chips"><span class="chip">Docker</span><span class="chip">Linux/Ubuntu Server</span><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Containerization &amp; deployment</span></div>
           </div>
-          <div class="card skill-card reveal">
+          <div id="s-front" class="card skill-card reveal">
             <h3>Front-end</h3>
             <div class="chips"><span class="chip">React.js</span><span class="chip">Next.js</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Tailwind CSS</span></div>
           </div>
-          <div class="card skill-card wide reveal">
+          <div id="s-practice" class="card skill-card wide reveal">
             <h3>Practices</h3>
             <div class="chips"><span class="chip">Agile</span><span class="chip">SDLC</span><span class="chip">OOP</span><span class="chip">Role-based access control</span><span class="chip">Cross-functional collaboration</span></div>
           </div>
@@ -748,7 +783,7 @@
         <div class="projects">
 
           <!-- Project C: FEATURED (shown first) -->
-          <article class="card project reveal" data-tags="agents llm">
+          <article id="p-doc" class="card project reveal" data-tags="agents llm">
             <div class="project-main">
             <h3>AI Document-to-Presentation Generator</h3>
             <p class="desc">Turns survey data and documents into presentation-ready decks.</p>
@@ -774,7 +809,7 @@
           </article>
 
           <!-- Project A -->
-          <article class="card project reveal" data-tags="llm">
+          <article id="p-survey" class="card project reveal" data-tags="llm">
             <div class="project-main">
             <h3>Dynamic AI Survey Engine</h3>
             <p class="desc">Adaptive surveys that tailor each next question to the respondent.</p>
@@ -799,7 +834,7 @@
           </article>
 
           <!-- Project B -->
-          <article class="card project reveal" data-tags="cv llm">
+          <article id="p-diet" class="card project reveal" data-tags="cv llm">
             <div class="project-main">
             <h3>AI Dietary &amp; Fitness Assessment Agent</h3>
             <p class="desc">Personalized diet and fitness guidance from a photo and health data.</p>
@@ -833,7 +868,7 @@
       <div class="container split">
         <div class="section-head reveal"><h2 class="section-title">Education</h2></div>
         <div>
-          <div class="edu-block reveal">
+          <div id="e-degree" class="edu-block reveal">
             <h3 class="sub-title">Degree and school</h3>
             <ul class="row-list">
               <li><div><strong>Bachelor of Computer Application (BCA)</strong><br><span>Bharati Vidyapeeth Institute</span></div><span>2022 – 2025, CGPA 8.15</span></li>
@@ -841,14 +876,14 @@
               <li><div><strong>Class X</strong><br><span>DAV</span></div><span>2020</span></li>
             </ul>
           </div>
-          <div class="edu-block reveal">
+          <div id="e-certs" class="edu-block reveal">
             <h3 class="sub-title">Certifications</h3>
             <ul class="row-list">
               <li><strong>Full-Stack Development</strong><span>Ducat</span></li>
               <li><strong>Technology Software Development</strong><span>Citi</span></li>
             </ul>
           </div>
-          <div class="edu-block reveal">
+          <div id="e-lang" class="edu-block reveal">
             <h3 class="sub-title">Languages</h3>
             <ul class="row-list">
               <li><strong>English</strong><span>Fluent</span></li>
@@ -951,12 +986,12 @@
   <!-- ===================== DJ.bot CHAT WIDGET ===================== -->
   <button class="chat-fab" id="chat-fab" type="button" aria-expanded="false" aria-controls="chat">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>
-    <span>Ask DJ.bot</span>
+    <span id="chat-fab-text">Ask DJ.bot</span>
   </button>
   <div class="chat" id="chat" role="dialog" aria-label="Chat with DJ.bot" hidden>
     <div class="chat-head">
       <span class="bot-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14 9l6.5 3-6.5 3-2 6.5L10 15l-6.5-3L10 9z"/></svg></span>
-      <div class="chat-id"><strong>DJ.bot</strong><small>Answers from Divyam's portfolio data</small></div>
+      <div class="chat-id"><strong>DJ.bot</strong><small>Answers from my portfolio data</small></div>
       <div class="chat-tools">
         <button class="icon-btn" id="chat-new" type="button" aria-label="Start a new chat" title="New chat">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>
@@ -1317,6 +1352,8 @@
     ];
     const ICON_COPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V5a1 1 0 0 1 1-1h10v1"/></svg>';
 
+    const ICON_GO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+
     const chat = $("#chat"), fab = $("#chat-fab"), log = $("#chat-log"), chatInput = $("#chat-input");
     const chatSend = $("#chat-send"), chatSuggest = $("#chat-suggest"), chatWide = $("#chat-wide");
     const history = [];      // last two turns, so follow-ups like "what database does it use?" work
@@ -1350,14 +1387,34 @@
       chatSuggest.replaceChildren();
     }
 
-    // A source opens the part of the page it is about
-    function openSource(title, section) {
-      const project = { "AI Document-to-Presentation Generator": "doc", "Dynamic AI Survey Engine": "survey", "AI Dietary & Fitness Assessment Agent": "diet" }[title];
-      if (project) return openCase(project);
-      const target = { "Skills": "#skills", "Experience": "#experience", "Education and certifications": "#education", "Projects overview": "#projects" }[title]
-        || (/contact|salary/i.test(section) ? "#contact" : /notice|location|work type|availab/i.test(section) ? "#facts" : /languages/i.test(section) ? "#education" : "#about");
-      if (matchMedia("(max-width: 600px), (max-height: 560px)").matches) setChat(false);
-      goTo(target);
+    // The part of the page each source is about: [source title, words in the section name, element]
+    const PLACES = [
+      ["AI Document-to-Presentation Generator", /./, "#p-doc"], ["Dynamic AI Survey Engine", /./, "#p-survey"],
+      ["AI Dietary & Fitness Assessment Agent", /./, "#p-diet"], ["Projects overview", /./, "#projects"],
+      ["Skills", /programming/i, "#s-lang"], ["Skills", /^ai/i, "#s-ai"], ["Skills", /back-end/i, "#s-back"], ["Skills", /database/i, "#s-db"],
+      ["Skills", /devops/i, "#s-devops"], ["Skills", /front-end/i, "#s-front"], ["Skills", /practices/i, "#s-practice"],
+      ["Education and certifications", /certif/i, "#e-certs"], ["Education and certifications", /./, "#e-degree"], ["Experience", /./, "#experience"],
+      ["About", /contact|salary/i, "#contact"], ["About", /notice|location|work type/i, "#facts"], ["About", /languages/i, "#e-lang"], ["About", /availab/i, "#hero"]
+    ];
+    let spotTimer;
+    const chatCoversPage = () => matchMedia("(max-width: 600px), (max-height: 560px)").matches;
+
+    // Show that part of the page. On big screens the chat stays open beside it.
+    function openSource(title, section, button) {
+      const place = PLACES.find(([t, words]) => t === title && words.test(section));
+      const el = $(place ? place[2] : "#about");
+      if (chatCoversPage()) { setChat(false); $("#chat-fab-text").textContent = "Back to chat"; }
+      $$(".source.shown").forEach(b => b.classList.remove("shown"));
+      button.classList.add("shown");
+      if (el.classList.contains("project") && el.hidden) $("[data-filter='all']").click();
+      const tall = innerWidth < 900 || el.offsetHeight > innerHeight - 120;
+      el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: tall ? "start" : "center" });
+      if (el.tagName === "SECTION") return;       // whole sections don't need a highlight
+      clearTimeout(spotTimer);
+      $$(".spot").forEach(e => e.classList.remove("spot"));
+      void el.offsetWidth;                        // lets the highlight restart
+      el.classList.add("spot");
+      spotTimer = setTimeout(() => el.classList.remove("spot"), 2600);
     }
 
     function addUser(text) { const el = make("div", "msg user", text); log.append(el); scrollLog(); }
@@ -1366,11 +1423,13 @@
       el.append(make("div", "msg-text", text));
       if (canCopy) {
         const foot = make("div", "msg-foot");
+        if (sources.length) foot.append(make("span", "foot-label", "Sources, click to see on the page"));
         sources.forEach(s => {
           const name = s.section.replace(/^[^:]+: /, "");
           const b = make("button", "source", /^(Skills|About|Experience|Education|Projects)/.test(s.title) ? s.section : `${s.section.split(":")[0]}: ${name}`);
           b.setAttribute("aria-label", `Source: ${s.title}, ${name}. Show it on the page`);
-          b.addEventListener("click", () => openSource(s.title, s.section));
+          b.insertAdjacentHTML("beforeend", ICON_GO);
+          b.addEventListener("click", () => openSource(s.title, s.section, b));
           foot.append(b);
         });
         const copy = make("button", "icon-btn copy");
@@ -1422,7 +1481,8 @@
       }
       thinking.remove();
       addBot(reply.answer, reply.sources, ok);
-      chatSuggest.replaceChildren(...SUGGESTIONS.filter(s => !asked.has(s)).slice(0, 2).map(s => questionButton(s, "idea")));
+      const next = SUGGESTIONS.filter(s => !asked.has(s)).slice(0, 2);
+      if (next.length) chatSuggest.append(make("span", "foot-label", "You can also ask"), ...next.map(s => questionButton(s, "idea")));
       waiting = false; updateSend();
     }
     function newChat() {
@@ -1430,11 +1490,24 @@
       history.length = 0; asked.clear();
       showWelcome(); updateSend(); chatInput.focus();
     }
+    // Docking changes the page width, so text re-wraps. Keep the visitor at the same place on the page.
+    function keepPlace(change) {
+      const spots = $$("main > section, .card, .project, .edu-block");
+      const el = scrollY < 40 ? null : spots.filter(e => e.getBoundingClientRect().bottom > 90).sort((a, b) => Math.abs(a.getBoundingClientRect().top - 90) - Math.abs(b.getBoundingClientRect().top - 90))[0];
+      const before = el?.getBoundingClientRect().top;
+      change();
+      if (el) scrollBy({ top: el.getBoundingClientRect().top - before, behavior: "instant" });
+      resizeCanvas();
+      if (reduceMotion) drawNetwork(false);
+    }
     function setChat(open) {
-      chat.hidden = !open;
+      keepPlace(() => {
+        chat.hidden = !open;
+        document.body.classList.toggle("chat-open", open);
+      });
       fab.setAttribute("aria-expanded", String(open));
-      document.body.classList.toggle("chat-open", open);
-      if (open) { if (!log.children.length) showWelcome(); chatInput.focus(); }
+      if (open) $("#chat-fab-text").textContent = "Ask DJ.bot";
+      if (open) { if (!log.children.length) showWelcome(); chatInput.focus({ preventScroll: true }); }
       else (document.body.classList.contains("past-hero") ? fab : $("#ask-input")).focus({ preventScroll: true });
     }
     function openAndAsk(q) {
@@ -1446,6 +1519,7 @@
     $("#chat-new").addEventListener("click", newChat);
     chatWide.addEventListener("click", () => {
       const wide = chat.classList.toggle("wide");
+      keepPlace(() => document.body.classList.toggle("chat-big", wide));
       chatWide.setAttribute("aria-pressed", String(wide));
       chatWide.setAttribute("aria-label", wide ? "Make chat smaller" : "Make chat larger");
     });

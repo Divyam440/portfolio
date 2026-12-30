@@ -6,7 +6,7 @@ The page is plain **HTML, CSS and vanilla JavaScript**, with no frameworks and n
 
 ## Features
 
-- **DJ.bot**: a RAG chat assistant that answers from my portfolio data, remembers follow-ups and links each answer to its sources
+- **DJ.bot**: a RAG chat assistant that answers from my portfolio data and remembers follow-ups. It docks beside the page, and clicking a source highlights that section while the chat stays open
 - "Ask" box at the top of the page that opens DJ.bot with the question
 - Project rows with a step-by-step diagram of how each system works, plus case-study pop-ups and filters
 - Key facts for recruiters: location, notice period and work type
