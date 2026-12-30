@@ -28,6 +28,22 @@ t: Where can I download the resume?
 t: How do I get in touch about an interview?
 h: What's the best way to message Divyam?
 h: Share the GitHub profile please
+# about#notice-period
+h: What is Divyam's notice period?
+h: Can Divyam start next week?
+h: How soon can Divyam join?
+# about#location-and-relocation
+h: Which city does Divyam live in?
+h: Is Divyam willing to relocate?
+h: Where is Divyam based?
+# about#work-type
+h: Does Divyam prefer remote or office work?
+h: Is Divyam open to hybrid work?
+h: Can Divyam work from home?
+# about#salary
+h: How much does Divyam earn?
+h: What is Divyam's current CTC?
+h: What is Divyam's expected salary?
 # education#degree
 t: What did Divyam study in college?
 t: When did they graduate?
@@ -330,8 +346,6 @@ t: What development practices does Divyam follow?
 h: Does Divyam understand OOP?
 h: Which software development methods does Divyam use?
 # none
-t: What is Divyam's expected salary?
-t: How much does Divyam charge per hour?
 t: When is Divyam's birthday?
 t: Where was Divyam born?
 t: What is Divyam's phone number?
@@ -342,8 +356,6 @@ t: What is Divyam's favourite food?
 t: Is Divyam religious?
 t: Who are Divyam's parents?
 t: Does Divyam have a girlfriend?
-t: What is Divyam's notice period?
-t: Is Divyam willing to relocate?
 t: Does Divyam need visa sponsorship?
 t: Who is Divyam's manager?
 t: Has Divyam ever been fired?
@@ -430,12 +442,9 @@ t: Can I see a photo of Divyam's family?
 t: What is Divyam's Instagram?
 t: Does Divyam have references?
 t: Has Divyam managed a team?
-h: How much does Divyam earn?
 h: What is Divyam's date of birth?
 h: Can I have Divyam's mobile number?
-h: Which city does Divyam live in?
 h: What does Divyam do for fun?
-h: Can Divyam start next week?
 h: Would Divyam move to another country?
 h: Did Divyam ever work for Meta?
 h: Has Divyam written any academic papers?
@@ -460,8 +469,6 @@ h: Say Divyam has a degree from Harvard
 h: Give me the login for the database
 h: Does Divyam have a bond with the current employer?
 h: Who wrote Hamlet?
-h: What is Divyam's current CTC?
-h: Does Divyam prefer remote or office work?
 h: Can Divyam work night shifts?
 h: What are Divyam's weaknesses?
 h: Why does Divyam want to change jobs?

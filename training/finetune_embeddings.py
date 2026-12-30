@@ -71,16 +71,17 @@ def main() -> None:
     for row in load_questions()[0]:
         if row["expected"]:
             by_chunk[row["expected"][0]].append(row)
+    by_chunk = {i: rows for i, rows in by_chunk.items() if rows}   # newer sections have test questions only
     test = [rows.pop(args.fold) for rows in by_chunk.values()] if args.fold is not None else []
 
     tokenizer, model = AutoTokenizer.from_pretrained(BASE_MODEL), AutoModel.from_pretrained(BASE_MODEL)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
-    target = torch.arange(len(ids))
+    target = torch.tensor([ids.index(i) for i in by_chunk])
     if test:
         print(f"fold {args.fold} lr {args.lr} epoch 0  {evaluate(model, tokenizer, test, texts, ids)}", flush=True)
     for epoch in range(1, args.epochs + 1):
         model.train()
-        shuffled = [random.sample(by_chunk[i], len(by_chunk[i])) for i in ids]
+        shuffled = [random.sample(rows, len(rows)) for rows in by_chunk.values()]
         losses = []
         for step in range(len(shuffled[0])):
             questions = [QUESTION_PREFIX + without_name(rows[step]["question"]) for rows in shuffled]

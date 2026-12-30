@@ -35,7 +35,7 @@
   {"id": 34, "question": "Does a medical expert check the diet plans?", "expected": ["projects/dietary-agent#dietary-agent-human-review"], "checked": false},
   {"id": 35, "question": "What happens if the photo is blurry?", "expected": ["projects/dietary-agent#dietary-agent-handling-poor-photos-and-bad-output", "projects/dietary-agent#dietary-agent-four-step-photo-analysis"], "checked": false},
   {"id": 36, "question": "How was the diet agent tested?", "expected": ["projects/dietary-agent#dietary-agent-testing", "projects/dietary-agent#dietary-agent-bmi-checks-by-hand"], "checked": false},
-  {"id": 37, "question": "What is their salary?", "expected": [], "checked": false},
+  {"id": 37, "question": "What is their salary?", "expected": ["about#salary"], "checked": false},
   {"id": 38, "question": "Does Divyam know Kubernetes?", "expected": [], "checked": false},
   {"id": 39, "question": "Has Divyam worked at Google?", "expected": [], "checked": false},
   {"id": 40, "question": "How old is Divyam?", "expected": [], "checked": false},
