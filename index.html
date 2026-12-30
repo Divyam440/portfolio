@@ -376,7 +376,12 @@
     .badge { background: var(--accent); color: var(--accent-ink); font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: .28rem .7rem; border-radius: 999px; }
     .project.featured { border-color: rgba(var(--accent-rgb), .55); }
     .project h3 { font-size: 1.2rem; margin-bottom: .4rem; }
-    .project .desc { color: var(--muted); font-size: .93rem; margin-bottom: 1rem; }
+    /* Plain-English part first (for recruiters), technical details below (for engineers) */
+    .plain { margin: .6rem 0 1.4rem; display: grid; gap: .8rem; }
+    .plain dt { font-size: .82rem; font-weight: 600; color: var(--accent); }
+    .plain dd { margin: .1rem 0 0; font-size: 1rem; line-height: 1.55; }
+    .plain-line { font-size: 1.08rem; margin-bottom: 1.4rem; max-width: 68ch; }
+    .tech-label { font: 500 .8rem var(--font-mono); color: var(--muted); margin: 0 0 .8rem; padding-top: 1rem; border-top: 1px solid var(--border); }
     .pipeline { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-bottom: 1.1rem; padding: .7rem; border-radius: 10px; background: var(--card-2); border: 1px dashed var(--border); }
     .pipeline span { font: .72rem var(--font-mono); padding: .2rem .5rem; border-radius: 6px; background: var(--card); border: 1px solid var(--border); color: var(--text); }
     .pipeline span:not(:last-child)::after { content: " →"; color: var(--accent); }
@@ -896,6 +901,8 @@
                 </div>
                 <span class="t-date">Oct 2025 – Present</span>
               </div>
+              <p class="plain-line">I build AI tools and put them live for people to use. My main work is <strong>a survey that asks its own follow-up questions</strong> and <strong>a health app that suggests diet and exercise plans</strong>.</p>
+              <h4 class="tech-label">Technical details</h4>
               <ul class="bullets">
                 <li>Engineered a Generative AI-powered dynamic survey engine in Python using LLM-driven logic to adapt follow-up questions in real time.</li>
                 <li>Developed and deployed an AI-driven dietary-assessment agent that analyzes user photos and health reports using computer vision and generative AI to give personalized, data-backed recommendations.</li>
@@ -934,7 +941,11 @@
               <span class="badge">★ Featured</span>
             </div>
             <h3>AI Document-to-Presentation Generator</h3>
-            <p class="desc">Turns survey data and documents into presentation-ready decks.</p>
+            <dl class="plain">
+              <div><dt>What it does</dt><dd>You upload a document or survey results, and it makes a ready-to-use PowerPoint presentation.</dd></div>
+              <div><dt>Who it helps</dt><dd>Teams who spend hours making slides and reports by hand.</dd></div>
+            </dl>
+            <h4 class="tech-label">Technical details</h4>
             <div class="pipeline" aria-label="Pipeline: data or documents, analysis in code, GPT insights, fact check, PPTX deck">
               <span>Data + docs</span><span>Analysis</span><span>GPT insights</span><span>Fact check</span><span>PPTX</span>
             </div>
@@ -957,7 +968,11 @@
               <span class="folder" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
             </div>
             <h3>Dynamic AI Survey Engine</h3>
-            <p class="desc">Adaptive surveys that tailor each next question to the respondent.</p>
+            <dl class="plain">
+              <div><dt>What it does</dt><dd>A survey that works like an interview. It reads each answer and asks a fitting follow-up question.</dd></div>
+              <div><dt>Who it helps</dt><dd>Companies that want more detailed feedback than a fixed list of questions gives.</dd></div>
+            </dl>
+            <h4 class="tech-label">Technical details</h4>
             <div class="pipeline" aria-label="Pipeline: answer, answer checks, GPT model, follow-up question">
               <span>Answer</span><span>Checks</span><span>GPT</span><span>Follow-up</span>
             </div>
@@ -980,7 +995,11 @@
               <span class="folder" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
             </div>
             <h3>AI Dietary &amp; Fitness Assessment Agent</h3>
-            <p class="desc">Personalized diet and fitness guidance from a photo and health data.</p>
+            <dl class="plain">
+              <div><dt>What it does</dt><dd>You share a photo and health details, and it suggests a diet and exercise plan. A dietitian reviews the results.</dd></div>
+              <div><dt>Who it helps</dt><dd>People who want a plan that fits their budget, health and goals.</dd></div>
+            </dl>
+            <h4 class="tech-label">Technical details</h4>
             <div class="pipeline" aria-label="Pipeline: photo and report, vision model, GenAI planner, personalized plan">
               <span>Photo + Report</span><span>Vision model</span><span>GenAI planner</span><span>Plan</span>
             </div>
