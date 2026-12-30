@@ -3,7 +3,7 @@
   "functions": {
     "api/chat.py": {
       "maxDuration": 30,
-      "excludeFiles": "{evals/**,scripts/**,.venv/**,photo.jpg}"
+      "excludeFiles": "{evals/**,scripts/**,training/**,.venv/**,photo.jpg}"
     }
   }
 }

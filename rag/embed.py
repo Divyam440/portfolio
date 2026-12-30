@@ -27,6 +27,11 @@ def _load():
     return tokenizer, session, {i.name for i in session.get_inputs()}
 
 
+def is_common_word(word: str) -> bool:
+    """True if the model's own word list has it whole, so it's a real word and not a typo."""
+    return _load()[0].token_to_id(word.lower()) is not None
+
+
 def _embed(text: str) -> np.ndarray:
     tokenizer, session, input_names = _load()
     encoded = tokenizer.encode(text)

@@ -1,6 +1,7 @@
 """Measure DJ.bot. Run from the project folder.
 
     python evals/run.py             search quality and speed (free, no API key)
+    python evals/run.py --held-out  the same on questions kept out of training and tuning
     python evals/run.py --answers   also test real LLM answers (needs GROQ_API_KEY in .env)
 
 Search:   Recall@1 / Recall@3 = how often a right chunk is 1st / in the top 3.
@@ -20,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 from rag.search import search  # noqa: E402
 
-METHODS = {"bm25": "BM25 only", "embeddings": "Embeddings only", "hybrid": "Hybrid (RRF)"}
+METHODS = {"bm25": "BM25 only", "embeddings": "Embeddings only", "hybrid": "Hybrid (RRF)", "reranked": "Hybrid + rerank"}
 
 
 def score_search(questions: list[dict]) -> None:
@@ -44,6 +45,16 @@ def score_search(questions: list[dict]) -> None:
               f"{statistics.median(times):>7.1f} ms{statistics.quantiles(times, n=20)[-1]:>9.1f} ms")
     for method, items in missed.items():
         print(f"\nNot in the top 3 with {METHODS[method]}:", *items, sep="\n  - ")
+
+
+def score_classifier(questions: list[dict]) -> None:
+    from rag.answerable import is_answerable
+
+    blocked = [q for q in questions if not is_answerable(search(q["question"])["signals"])]
+    wrong = [q["question"] for q in blocked if q["expected"]]
+    unanswerable = sum(not q["expected"] for q in questions)
+    print(f"\nClassifier: stopped {len(blocked) - len(wrong)}/{unanswerable} unanswerable questions, "
+          f"wrongly blocked {len(wrong)}/{len(questions) - unanswerable} answerable ones", *wrong, sep="\n  - ")
 
 
 def score_answers(questions: list[dict]) -> None:
@@ -76,10 +87,16 @@ def score_answers(questions: list[dict]) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--answers", action="store_true")
+    parser.add_argument("--held-out", action="store_true")
     args = parser.parse_args()
-    data = json.loads((ROOT / "evals" / "questions.json").read_text(encoding="utf-8"))
-    unchecked = sum(not q["checked"] for q in data)
-    print(f"{len(data)} questions, {unchecked} not yet checked by a person\n")
+    if args.held_out:
+        sys.path.insert(0, str(ROOT / "training"))
+        from data import load_questions
+        data = load_questions()[1]
+    else:
+        data = json.loads((ROOT / "evals" / "questions.json").read_text(encoding="utf-8"))
+    print(f"{len(data)} questions, {sum(not q.get('checked') for q in data)} not yet checked by a person\n")
     score_search([q for q in data if q["expected"]])
+    score_classifier(data)
     if args.answers:
         score_answers(data)

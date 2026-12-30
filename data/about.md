@@ -10,4 +10,4 @@ Divyam is open to new job opportunities, roles and collaborations in Generative 
 Divyam speaks Hindi (native), Gujarati (native) and English (fluent).
 
 ## Contact
-Email Divyam at divyamjoshi2004@gmail.com, connect on LinkedIn at linkedin.com/in/divyam-joshi-630a06270, or see their GitHub profile at github.com/divyam440. Their resume is available from the Download Resume button on this site.
+To reach or message Divyam, email divyamjoshi2004@gmail.com, connect on LinkedIn at linkedin.com/in/divyam-joshi-630a06270, or see their GitHub profile at github.com/divyam440. Their resume (CV) is available from the Download Resume button on this site.

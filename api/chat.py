@@ -1,4 +1,4 @@
-"""POST /api/chat  {"question": "..."}  ->  {"answer": "...", "sources": [...], "mode": "..."}"""
+"""POST /api/chat  {"question": "...", "history": [{"question": "...", "answer": "..."}]}  ->  {"answer": "...", "sources": [...], "mode": "..."}"""
 import json
 import logging
 import sys
@@ -10,11 +10,12 @@ from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from rag.answer import answer_question  # noqa: E402
+from rag.memory import clean_history  # noqa: E402
 
 logger = logging.getLogger(__name__)
 
 MAX_QUESTION_LENGTH = 200
-MAX_BODY_BYTES = 4000
+MAX_BODY_BYTES = 8000   # a question plus the last two turns
 REQUESTS_PER_MINUTE = 10
 # Kept in memory, so each server copy counts separately. The Vercel Firewall rule is the main limit.
 _recent: dict[str, deque] = defaultdict(deque)
@@ -60,7 +61,8 @@ class handler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length") or 0)
             if not 0 < length <= MAX_BODY_BYTES:
                 raise ValueError
-            question = json.loads(self.rfile.read(length))["question"]
+            body = json.loads(self.rfile.read(length))
+            question = body["question"]
             if not isinstance(question, str) or not question.strip():
                 raise ValueError
         except (ValueError, KeyError, TypeError):
@@ -70,7 +72,8 @@ class handler(BaseHTTPRequestHandler):
             return self._send(400, {"error": f"Please keep questions under {MAX_QUESTION_LENGTH} characters."})
 
         try:
-            self._send(200, answer_question(question))
+            history = clean_history(body.get("history"), MAX_QUESTION_LENGTH)
+            self._send(200, answer_question(question, history))
         except Exception:
             logger.exception("Chat failed")
             self._send(500, {"error": "Something went wrong on my side. Please try again, or email Divyam."})

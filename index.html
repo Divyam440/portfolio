@@ -1546,6 +1546,7 @@
     let greeted = false;
 
     let waiting = false;
+    const history = [];   // last two turns, so follow-ups like "what database does it use?" work
 
     function addMsg(text, who, sources = []) {
       const div = document.createElement("div");
@@ -1582,11 +1583,15 @@
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question: q }),
+          body: JSON.stringify({ question: q, history }),
           signal: AbortSignal.timeout(35000)
         });
         const data = await res.json();
-        if (res.ok) reply = data;
+        if (res.ok) {
+          reply = data;
+          history.push({ question: q, answer: data.answer.slice(0, 500) });
+          if (history.length > 2) history.shift();
+        }
         else if (data.error) reply.answer = data.error;
       } catch { /* offline, timed out or not JSON: keep the friendly message */ }
       typing.remove();

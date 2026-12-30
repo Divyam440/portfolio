@@ -1,0 +1,10 @@
+{
+  "weights": {
+    "best_match": 0.07668,
+    "similarity": 12.15151,
+    "keyword_score": 0.06101,
+    "unknown_words": -2.50716
+  },
+  "bias": -4.75715,
+  "threshold": 0.1528
+}
