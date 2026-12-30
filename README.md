@@ -46,7 +46,7 @@ What each upgrade changed:
 | Upgrade | Test | Before | After |
 | --- | --- | --- | --- |
 | Conversation memory | 24 follow-up questions, Recall@1 | 75.0% | 87.5% |
-| Answerability classifier | 40 held-out unanswerable questions stopped before the LLM | not measured | 21, with 0 of 94 good questions blocked |
+| Answerability classifier | 40 held-out unanswerable questions stopped before the LLM | not measured | 17, with 0 of 94 good questions blocked |
 | Reranker | Held-out Recall@3, before fine-tuning | 90.4% (hybrid) | 95.7% |
 | Fine-tuned embeddings | Held-out Recall@3, embeddings only | 89.4% | 97.9% |
 
@@ -56,6 +56,7 @@ How far to trust these numbers:
 
 - An AI coding assistant wrote the training and held-out questions and their labels, in a similar style. A person has not checked them, and real visitors may ask differently.
 - After the first held-out run, the wording of the contact section was changed because contact questions were borderline. Before that change, the pipeline scored 81.9% and 95.7%.
+- Eight off-topic held-out questions were later replaced with ones HR might ask. Those are harder: the classifier had stopped 21 of 40 before the swap.
 - The memory test ran before the search model was fine-tuned.
 - Times are for search only, on a local Windows PC, not on Vercel. Memory adds about half a second to follow-up questions.
 
