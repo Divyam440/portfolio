@@ -34,10 +34,10 @@ Search quality from `python evals/run.py --held-out`, on 106 answerable question
 
 | Method | Recall@1 | Recall@3 | MRR | Median search time |
 | --- | --- | --- | --- | --- |
-| BM25 only | 67.0% | 84.0% | 0.761 | under 0.1 ms |
-| Embeddings only (fine-tuned) | **86.8%** | **98.1%** | **0.927** | 4.9 ms |
-| Hybrid (RRF) | 79.2% | 91.5% | 0.867 | 5.5 ms |
-| Hybrid + reranker (used by DJ.bot) | 84.0% | 97.2% | 0.907 | 89 ms |
+| BM25 only | 67.9% | 84.0% | 0.764 | under 0.1 ms |
+| Embeddings only (fine-tuned) | **85.8%** | **98.1%** | **0.922** | 5.2 ms |
+| Hybrid (RRF) | 77.4% | 91.5% | 0.858 | 5.2 ms |
+| Hybrid + reranker (used by DJ.bot) | 84.0% | 97.2% | 0.907 | 86 ms |
 
 The fine-tuned embeddings alone scored slightly higher than the full pipeline: 104 questions against 103 in the top 3. The reranker clearly improves hybrid search, but it doesn't beat the fine-tuned model here.
 
@@ -50,7 +50,7 @@ What each upgrade changed:
 | Reranker | Held-out Recall@3, before fine-tuning | 90.4% (hybrid) | 95.7% |
 | Fine-tuned embeddings | Held-out Recall@3, embeddings only | 89.4% | 97.9% |
 
-On the first test set of 37 answerable questions, `python evals/run.py` gives Recall@3 of 81.1% for BM25, 97.3% for embeddings, 91.9% for hybrid and 94.6% with the reranker. There, the classifier stops 4 of 9 unanswerable questions and wrongly blocks 1 of 37 answerable ones.
+On the first test set of 37 answerable questions, `python evals/run.py` gives Recall@3 of 83.8% for BM25, 97.3% for embeddings, 94.6% for hybrid and 97.3% with the reranker. There, the classifier stops 4 of 9 unanswerable questions and wrongly blocks 1 of 37 answerable ones.
 
 How far to trust these numbers:
 
@@ -68,7 +68,7 @@ Answer quality, from one run of `python evals/run.py --answers` on the 46 questi
 | Answerable questions answered clearly, completely and supported by the data | 32 of 36 |
 | Unanswerable questions declined | 10 of 10 |
 
-An AI coding assistant judged these answers by reading them. A person has not checked them yet. The four misses were a misspelled name, a project list that left one project out, an answer that said a dietitian reviews the exercise plans too, and one question wrongly blocked by the classifier.
+An AI coding assistant judged these answers by reading them. A person has not checked them yet. The four misses were a misspelled name, a project list that left one project out, an answer that said a dietitian reviews the exercise plans too, and one question wrongly blocked by the classifier. The dietitian answer didn't match the data at the time, but Divyam later confirmed it is true, and the data now says so.
 
 After this run, a chat test found an invented explanation of how the database is kept reliable. The prompt was tightened, and three questions of that kind are now declined. The misspelled name is corrected in code. The full test has not been repeated since these changes, so the table shows the scores from before them.
 

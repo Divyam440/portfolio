@@ -29,7 +29,7 @@ SYSTEM_PROMPT = (
     "sections. State only what the context says: don't add reasons, benefits or explanations of "
     "your own, and if the context covers a different topic than the question, say you don't know. "
     "If the context doesn't mention something, never answer 'no': say you don't know. "
-    "Refer to Divyam by name or as 'they'. Write plain sentences without Markdown or lists."
+    "Never mention 'the context'. Refer to Divyam by name or as 'they'. Write plain sentences without Markdown or lists."
 )
 DONT_KNOW = ("I don't know that one. You can ask Divyam directly at divyamjoshi2004@gmail.com, "
              "or ask me about skills, projects or experience.")
