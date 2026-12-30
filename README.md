@@ -32,8 +32,8 @@ Search quality on 36 answerable questions, from `python evals/run.py`:
 | Method | Recall@1 | Recall@3 | MRR | Median search time |
 | --- | --- | --- | --- | --- |
 | BM25 only | 58.3% | 75.0% | 0.661 | under 0.1 ms |
-| Embeddings only | **83.3%** | **94.4%** | **0.903** | 3.7 ms |
-| Hybrid (RRF) | 75.0% | 91.7% | 0.848 | 4.0 ms |
+| Embeddings only | **80.6%** | **94.4%** | **0.880** | 5.9 ms |
+| Hybrid (RRF) | 72.2% | 91.7% | 0.830 | 4.8 ms |
 
 Embeddings alone scored higher than hybrid here. In the top 3, that is 34 questions against 33, so the gap is small.
 
