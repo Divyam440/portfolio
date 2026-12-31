@@ -95,6 +95,7 @@
        2. BASE
        ===================================================================== */
     *, *::before, *::after { box-sizing: border-box; }
+    [data-theme="dark"] { color-scheme: dark; }   /* dark scrollbars */
     html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 8px); }
     body {
       margin: 0;
@@ -532,6 +533,7 @@
     ::placeholder { color: var(--muted); opacity: 1; }
     .chat-suggest { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0 1.1rem .8rem; }
     .chat-suggest:empty { display: none; }
+    @media (max-height: 560px) { .chat-suggest { display: none; } }   /* short windows: leave the room for answers */
     .chat-form { display: flex; gap: .4rem; margin: 0 1rem; padding: .3rem .3rem .3rem .9rem; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--bg); transition: border-color .2s, box-shadow .2s; }
     .chat-form:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
     .chat-form input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text); font: inherit; font-size: .97rem; }
@@ -565,14 +567,15 @@
     /* =====================================================================
        17d. CASE-STUDY DIALOG
        ===================================================================== */
-    .case { width: min(720px, calc(100% - 2rem)); max-height: 86vh; padding: 0; border: 1px solid var(--border); border-radius: 18px; background: var(--card); color: var(--text); box-shadow: var(--shadow); }
+    .case { width: min(720px, calc(100% - 2rem)); max-height: 86vh; overflow: hidden; padding: 0; border: 1px solid var(--border); border-radius: 18px; background: var(--card); color: var(--text); box-shadow: var(--shadow); }
     .case[open] { animation: pop .25s ease-out; }
     .case::backdrop { background: rgba(2, 6, 16, .65); backdrop-filter: blur(4px); }
-    .case-inner { display: flex; flex-direction: column; max-height: 86vh; }
+    .case-inner { display: flex; flex-direction: column; max-height: calc(86vh - 2px); }   /* 2px = the border, so only .case-body scrolls */
+    html:has(.case[open]) { overflow: hidden; scrollbar-gutter: stable; }   /* the page behind stays still */
     .case-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1.3rem 1.5rem; border-bottom: 1px solid var(--border); }
     .case-kicker { font: .74rem var(--font-mono); color: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
     .case-head h3 { font-size: 1.4rem; margin-top: .2rem; }
-    .case-body { padding: 1.4rem 1.5rem 1.8rem; overflow-y: auto; }
+    .case-body { padding: 1.4rem 1.5rem 1.8rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
     .case-body h4 { font: 600 1rem var(--font-display); margin: 1.4rem 0 .5rem; }
     .case-body > p { color: var(--muted); }
     .case-body .chips { margin-top: 1.4rem; }
@@ -626,29 +629,23 @@
     }
     @container (max-width: 520px) { .logo-text { display: none; } .cube b { font-size: .68rem; } }
 
-    /* Big screens: the chat docks on the right and the page moves left, so both stay visible */
-    @media (min-width: 900px) and (min-height: 561px) {
-      body { --dock: 420px; }
+    /* Laptops and tablets, at any window height or zoom: the chat docks on the right and the page moves left, so both stay visible */
+    @media (min-width: 640px) {
+      body { --dock: clamp(300px, 40vw, 420px); }
       body.chat-big { --dock: min(600px, 48vw); }
       body.chat-open main, body.chat-open footer { margin-right: var(--dock); }
       body.chat-open header { right: var(--dock); }
       .chat, .chat.wide { inset: 0 0 0 auto; width: var(--dock); height: auto; border-width: 0 0 0 1px; border-radius: 0; box-shadow: none; transition: none; animation: dock-in .3s var(--ease); }
     }
-    /* Tablets: the chat takes the bottom half */
-    @media (min-width: 601px) and (max-width: 899px) and (min-height: 561px) {
-      .chat, .chat.wide { inset: auto 0 0 0; width: 100%; height: 50vh; height: 50dvh; border-width: 1px 0 0; border-radius: 18px 18px 0 0; animation: sheet-up .25s ease-out; }
-      body.chat-open footer { margin-bottom: 50vh; }
-      #chat-wide { display: none; }
-    }
+    @media (max-width: 899px) { #chat-wide { display: none; } }
+    @media (hover: none) { .chat-form input { font-size: 16px; } }   /* 16px stops iOS from zooming into the input */
     @keyframes dock-in { from { opacity: 0; transform: translateX(40px); } }
 
-    /* Chat on phones / short screens: full-screen sheet like a messaging app */
-    @media (max-width: 600px), (max-height: 560px) {
+    /* Chat on phones: full-screen sheet like a messaging app */
+    @media (max-width: 639px) {
       .chat, .chat.wide { inset: 0; width: 100%; height: 100vh; height: 100dvh; border: 0; border-radius: 0; z-index: 250; animation: sheet-up .25s ease-out; }
       body.chat-open { overflow: hidden; }                     /* stop the page scrolling behind the chat */
       .chat-head { padding-top: max(.85rem, env(safe-area-inset-top)); }
-      #chat-wide { display: none; }
-      .chat-form input { font-size: 16px; }   /* 16px stops iOS from zooming into the input */
       .chat-note { padding-bottom: max(.8rem, env(safe-area-inset-bottom)); }
     }
     @keyframes sheet-up { from { opacity: 0; transform: translateY(24px); } }
@@ -1685,7 +1682,7 @@
       ["About", /contact|salary/i, "#contact"], ["About", /notice|location|work type/i, "#facts"], ["About", /languages/i, "#e-lang"], ["About", /availab/i, "#hero"]
     ];
     let spotTimer;
-    const chatCoversPage = () => matchMedia("(max-width: 600px), (max-height: 560px)").matches;
+    const chatCoversPage = () => matchMedia("(max-width: 639px)").matches;
 
     // Show that part of the page. On big screens the chat stays open beside it.
     function openSource(title, section, button) {
@@ -1695,7 +1692,7 @@
       $$(".source.shown").forEach(b => b.classList.remove("shown"));
       button.classList.add("shown");
       if (el.classList.contains("project") && el.hidden) $("[data-filter='all']").click();
-      const tall = innerWidth < 900 || el.offsetHeight > innerHeight - 120;
+      const tall = el.offsetHeight > innerHeight - 120;
       el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: tall ? "start" : "center" });
       if (el.tagName === "SECTION") return;       // whole sections don't need a highlight
       clearTimeout(spotTimer);

@@ -69,7 +69,7 @@ def tidy(answer: str) -> str:
     answer = re.sub(r"\s*\(?\bsources?( sections?)?:[^\n)]*\)?\.?\s*$", "", answer, flags=re.I)
     answer = re.sub(r"\s*\*?\([^()]* > [^()]*\)\*?", "", answer)          # (see Skills > Databases)
     answer = re.sub(r"\s*\([^()]*\b(?:overview|section)\)(?=\.?\s*$)", "", answer, flags=re.I)   # (Layout engine section)
-    answer = re.sub(r"\bDivy(?!am\b)[a-z]{1,4}\b", "Divyam", answer)     # the model sometimes misspells it
+    answer = re.sub(r"\bDi(?:vy|v[iy]+a|va)[a-z]{0,4}\b", "Divyam", answer)   # the model sometimes misspells it: Divian, Divyan
     answer = re.sub(r"^\s*(?:[*\u2022-]|\d+[.)])\s+", "- ", answer, flags=re.M)   # list markers
     return re.sub(r"\*+([^*\s](?:[^*\n]*[^*\s])?)\*+", r"\1", answer).strip()
 
